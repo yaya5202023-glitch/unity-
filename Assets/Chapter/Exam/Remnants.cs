@@ -173,13 +173,18 @@ namespace Weijing.AfterClass
         }
         void ReadSlip(int index){
             if((data.clues&(1<<index))==0)PayAttention(3);
+            var bay=Find(here);
+            var source=bay.slip.gameObject.activeInHierarchy?bay.slip:bay.spirit;
+            var at=cam.WorldToViewportPoint(source.position);
+            letterOrigin=at.z>0?new Vector2(Mathf.Clamp01(at.x),1-Mathf.Clamp01(at.y)):new Vector2(.5f,.7f);
+            pickedAt=Time.unscaledTime;puttingAway=false;
             openPage=noteIndex=index;readingNote=true;pressBuffer=0;triggerGuard=true;
             data.keepsakes|=1<<index;data.clues|=1<<index;
             foreach(var b in bays)RefreshMemories(b);
             Play("paper",.56f,.9f);Save();
         }
         void CloseNote(){
-            readingNote=false;skip=.23f;grace=Mathf.Max(grace,1.5f);
+            readingNote=puttingAway=false;skip=.23f;grace=Mathf.Max(grace,1.5f);
             Say("把"+Objects[openPage]+"夹进了手记。",2);
         }
         void Resolve(Bay b){

@@ -8,12 +8,17 @@ namespace Weijing.AfterClass
     {
         readonly Dictionary<string,Texture2D> wave=new Dictionary<string,Texture2D>();
         RoomGrade mistGrade;
+        readonly LocalMist menuMist=new LocalMist();
+        Vector2 mistCenter;
+        float shade;
         int bagPage,noteIndex,previousOverlay;
         bool dissolve;
         static bool UsesMist(int state)=>state==1||state==2||state==5;
+        static bool MistBetween(int before,int after)=>
+            (UsesMist(after)&&before==0)||(after==0&&UsesMist(before));
         float changedAt=-20;
         void LoadWave(RoomGrade grade){
-            mistGrade=grade;
+            mistGrade=grade;menuMist.Prepare();
             foreach(var texture in Resources.LoadAll<Texture2D>("Exam/Wave"))wave[texture.name]=texture;
         }
         int Overlay=>ending||failed?5:paused?1:showID?2:conversation!=null?3:readingNote?4:0;
@@ -25,14 +30,15 @@ namespace Weijing.AfterClass
             if(!ready||exiting)return;
             int state=Overlay;
             if(state!=previousOverlay){
-                dissolve=UsesMist(state)||UsesMist(previousOverlay);
+                dissolve=MistBetween(previousOverlay,state);
+                if(dissolve)mistCenter=new Vector2(state==1||previousOverlay==1?.744f:.5f,.486f);
                 previousOverlay=state;changedAt=Time.unscaledTime;
             }
-            // Do not pause the operating system clock or the physics loop for the UI.
-            float a=CurtainTime;
-            float blur=state==1||state==2||state==5?.925f:state==3?.24f:state==4?.52f:0;
-            if(!test)blur=Mathf.Lerp(blur,.87f,FogWeight(a));
-            mistGrade.study=blur;
+            // Blur follows the resting page, independently of the small moving veil.
+            // Reversing Tab mid-fade starts from the current value.
+            float targetShade=UsesMist(state)?1:0;
+            shade=test?targetShade:Mathf.MoveTowards(shade,targetShade,Time.unscaledDeltaTime/.21f);
+            mistGrade.study=state==3||state==4?0:.34f*shade;
             sight.enabled=state==0;
             reflection.hold=state!=0;
         }
@@ -72,24 +78,17 @@ namespace Weijing.AfterClass
             float time=CurtainTime;
             float transition=FogWeight(time);
             float low=Ease((48-health)/43);
-            float drift=.5f+.5f*Mathf.Sin(Time.unscaledTime*.48f);
-            if(state!=0){
-                RectInk(0,0,w,h,Alpha(new Color(.068f,.10f,.151f),state==3?.18f:.43f));
-                Tile("薄雾",-w*.035f*drift,0,w*1.06f,h,Alpha(ice,state==3?.087f:.20f));
-                Tile("浓雾",0,-h*.012f,w,h*1.13f,Alpha(ice,state==3?.068f:.122f));
-            }else if(low>.01f&&!quiet){
-                Tile("薄雾",-w*.065f*drift,0,w*1.08f,h,Alpha(ice,low*.39f));
-                if(health<20)Tile("异常红雾",0,0,w,h,Alpha(Color.white,.18f*low*drift));
+            if((UsesMist(state)||state==0)&&shade>.001f){
+                RectInk(0,0,w,h,Alpha(new Color(.041f,.064f,.096f),.44f*shade));
+            }else if(state==0&&low>.01f&&!quiet){
+                // Keep danger visible at the periphery without bright pulses.
+                Tile("薄雾",-w*.11f,h*.76f,w*.37f,h*.37f,Alpha(ice,low*.26f));
+                if(health<20)Tile("异常红雾",w*.72f,-h*.10f,w*.39f,h*.40f,Alpha(Color.white,.15f*low));
             }
+            if(transition>0&&(state==0||UsesMist(state)))
+                menuMist.Draw(w,h,mistCenter,time/.51f,transition);
             // Keep input and the prompt live on the same frame, including rapid Tab taps.
             if(paused||ending||failed)Menu(w,h);else Hud(w,h);
-            if(transition>0){
-                float a=transition;
-                float radius=.54f+Ease(time/.51f)*.82f;
-                float dx=w*(.49f+.04f*drift);
-                Tile("浓雾",dx-w*radius,h*(.54f-radius),2*w*radius,2*h*radius,Alpha(ivory,a*.72f));
-                Tile("薄雾",w*(.007f-time*.24f),-h*.15f,w*1.22f,h*1.28f,Alpha(ice,a*.71f));
-            }
         }
     }
 }

@@ -101,7 +101,17 @@ namespace Weijing.AfterClass
                     thread.SetPosition(0,pivot.TransformPoint(anchor));thread.SetPosition(1,pivot.position+Vector3.up*1.16f);
                     origin=new Vector3(.5f,.5f,1);
                 }
-            }else PrepareLeaf();
+            }else{
+                PrepareLeaf();
+                if(!fromBook&&!macro&&reading.portable&&stage.PrintPose(reading,out var center,out var facing,out var span)){
+                    var v=eyes.WorldToViewportPoint(center);
+                    if(v.z>.05f){
+                        origin=v;
+                        original=Quaternion.Inverse(eyes.transform.rotation)*facing;
+                        initialPixels=Mathf.Clamp(span/(2*v.z*Mathf.Tan(eyes.fieldOfView*Mathf.Deg2Rad*.5f)),.025f,.86f);
+                    }
+                }
+            }
             if(fromBook){origin=new Vector3(.5f,.21f,1);initialPixels=.06f;}
         }
         void FlipPaper(){
@@ -140,7 +150,7 @@ namespace Weijing.AfterClass
                 if(board)turnAim=Mathf.Lerp(turnAim,0,1-Mathf.Exp(-7*dt));
                 if(Bound)turnAim=sim.flags.Contains(reading.flag)?180:0;
             }
-            if(Press(KeyCode.H)){hud=!hud;hintAge=0;}
+            if(Press(KeyCode.H)){hud=!hud;}
             zoomAim=Mathf.Clamp(zoomAim+Input.mouseScrollDelta.y*.125f,macro?1:.8f,macro?1.65f:face?2.05f:1.49f);
             magnification=Mathf.Lerp(magnification,zoomAim,1-Mathf.Exp(-13*dt));
             float max=Mathf.Max(0,magnification-1)*.46f;
@@ -150,16 +160,19 @@ namespace Weijing.AfterClass
         void InHand(float w,float h){
             float k=Weight;
             if(macro&&face){
-                float scale=Mathf.Max(w/face.width,h/face.height)*magnification*(1.045f-.045f*k);
+                float scale=Mathf.Min(w*.81f/face.width,h*.66f/face.height)*magnification;
                 float mx=face.width*scale,my=face.height*scale;
                 float px=Mathf.Clamp01(Input.mousePosition.x/Mathf.Max(1,Screen.width));
                 float py=1-Mathf.Clamp01(Input.mousePosition.y/Mathf.Max(1,Screen.height));
-                float reach=Mathf.Clamp01((magnification-1)*2);
-                Fade(k);GUI.DrawTexture(new Rect((w-mx)*Mathf.Lerp(.5f,px,reach),(h-my)*Mathf.Lerp(.5f,py,reach),mx,my),face);
+                float reach=Mathf.Clamp01((magnification-1)*1.8f);
+                float macroX=Mathf.Lerp(origin.x*w,w*.5f+(.5f-px)*Mathf.Max(0,mx-w*.87f)*reach,k);
+                float macroY=Mathf.Lerp((1-origin.y)*h,h*.43f+(.5f-py)*Mathf.Max(0,my-h*.74f)*reach,k);
+                float localScale=Mathf.Lerp(.18f,1,k);
+                Fade(Ease(k*2));GUI.DrawTexture(new Rect(macroX-mx*localScale*.5f,macroY-my*localScale*.5f,mx*localScale,my*localScale),face);
                 Fade(1);return;
             }
             if(!pivot||!objectImage)return;
-            bool pack=lowering&&stow;
+            bool pack=lowering&&stow&&!fromBook;
             float x=w*Mathf.Lerp(pack?.13f:origin.x,.5f,k)+pan.x*h*k;
             float y=h*(Mathf.Lerp(pack?1.18f:1-origin.y,.421f,k)-.044f*Mathf.Sin(k*Mathf.PI)+pan.y*k);
             float maxSpan=face?SinglePrintSize(w,h):Mathf.Min(h*1.12f,w*.99f);
@@ -171,7 +184,8 @@ namespace Weijing.AfterClass
             if(reading.id=="P04")maxSpan=Mathf.Min(w*.95f,h*2.13f);
             float size=Mathf.Lerp(h*(pack?.07f:initialPixels)/(face?.86f:.685f),maxSpan*magnification,k);
             var rect=new Rect(x-.5f*size,y-.5f*size,size,size);
-            Fade(Ease(k*2.3f)*(.78f+.22f*(1-pageMotion/.43f)));
+            float visibility=reading.portable&&!fromBook&&!pack?1:Ease(k*2.3f);
+            Fade(visibility*(.78f+.22f*(1-pageMotion/.43f)));
             var old=GUI.color;
             if(face){
                 GUI.color=new Color(.037f,.046f,.06f,k*.115f);

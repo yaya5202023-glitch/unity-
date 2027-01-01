@@ -9,7 +9,7 @@ namespace Weijing.AfterClass
         Material mateInk;
         Texture2D matePrint;
         bool comparing,holdingPrints;
-        float pairT,stackT,registerAt,hintAge;
+        float pairT,stackT,registerAt;
         bool HasPair => reading!=null&&(reading.id=="P13"||reading.id=="P40")&&read.Contains("P13")&&read.Contains("P40");
 
         void ReleasePair(){
@@ -36,7 +36,7 @@ namespace Weijing.AfterClass
                 mr.sharedMaterial=mateInk;mr.shadowCastingMode=ShadowCastingMode.Off;mr.receiveShadows=false;
             }
             comparing=!comparing;
-            turning=holdingPrints=false;hintAge=0;
+            turning=holdingPrints=false;
             turnAim=Mathf.Round(bearing/360)*360;
             tilt=0;zoomAim=1;pan=Vector2.zero;
             Fx("Rustle",.35f,comparing?.94f:1.07f);
@@ -46,7 +46,7 @@ namespace Weijing.AfterClass
             if(toggle)ComparePhotos();
             else if(comparing&&(Press(KeyCode.Escape)||Press(KeyCode.E)||Press(KeyCode.Return)||Input.GetMouseButtonDown(1)))ComparePhotos();
             if(!photoMate)return false;
-            if(Press(KeyCode.H)){hud=!hud;hintAge=0;}
+            if(Press(KeyCode.H)){hud=!hud;}
             if(Press(KeyCode.Tab)){Lower(true);return true;}
             pairT=Mathf.MoveTowards(pairT,comparing?1:0,dt/.46f);
             bool space=Held(KeyCode.Space)>0;
@@ -91,13 +91,10 @@ namespace Weijing.AfterClass
         }
         void CompareFooter(float w,float h,float a){
             if(stackT<.2f)Whisper(w,h*.85f,"说好了，谁也不许踮脚。",a*Ease((pairT-.45f)*2)*(1-stackT*5),Screen.height<525?29:25);
-            float y=h-37;
-            Fade(a*(1-Ease((hintAge-3.2f)/.65f))*(1-Ease(stackT*5)));
-            bool enabled=GUI.enabled;
-            GUI.enabled=enabled&&comparing&&hintAge<3.8f&&stackT<.1f;
-            if(KeyHint(w-38,y,"R","单独看",out float next))ComparePhotos();
-            Label(new Rect(40,y-22,next-54,44),"按住左键叠照，左右移动",Screen.height<525?23:19,cream,TextAnchor.MiddleLeft,false,keyFont);
-            GUI.enabled=enabled;Fade(1);
+            Fade(1);
+            if(!comparing||stackT>.1f||Event.current.mousePosition.y<h-62)return;
+            float x=w-22;
+            if(ItemAction(ref x,h-33,"R","单独看"))ComparePhotos();
         }
     }
 }

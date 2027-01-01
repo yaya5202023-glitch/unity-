@@ -25,6 +25,13 @@ Shader "Hidden/AfterClass/Leaf"
         v2f o;o.pos=UnityObjectToClipPos(v.vertex);
         o.local=v.vertex.xyz;o.uv=v.texcoord.xy;o.n=UnityObjectToWorldNormal(v.normal);return o;
     }
+    float pulpNoise(float2 p){
+        float2 cell=floor(p), f=frac(p);
+        f=f*f*(3.-2.*f);
+        float n=dot(cell,float2(1.,239.));
+        float4 r=frac(52.982*frac((n+float4(0,1,239,240))*.06711056));
+        return lerp(lerp(r.x,r.y,f.x),lerp(r.z,r.w,f.x),f.y)-.5;
+    }
     half4 frag(v2f i, float facing:VFACE):SV_Target {
         float2 u=i.uv;
         clip(u.x-_Reveal);
@@ -33,7 +40,7 @@ Shader "Hidden/AfterClass/Leaf"
         float3 n=normalize(i.n)*(facing<0?-1:1);
         if(_Fold>.5){
             float occ=smoothstep(.004,.085,length(i.local-float3(0,.016,0)));
-            float grain=frac(52.982*frac(dot(floor(i.pos.xy),float2(.06711,.005838))))-.5;
+            float grain=pulpNoise(float2(i.local.x+.37*i.local.y,i.local.z-i.local.y)*float2(1620,4130));
             float sun=saturate(dot(n,normalize(float3(-.63,.7,-.46))));
             float3 pulp=lerp(float3(.65,.8,.84),float3(.99,.938,.802),.53+.46*n.y);
             float3 paper=pulp*(.39+.49*sun+.105*n.y+.075*n.x)*(.64+.38*occ)+grain*.036;
@@ -56,6 +63,16 @@ Shader "Hidden/AfterClass/Leaf"
         float bright=.775+.21*window+.097*ray+.054*(1-u.x)-.062*(1-u.y);
         c*=light*bright*(.9+.1*smoothstep(0,.013,edge));
         c*=1.-(1.-thru)*.035*(1.-_Board);
+        if(_Board<.5&&_Satin<.5){
+            // Fibres stay attached to the paper during a turn. Suppress undersampled lines.
+            float2 freq=float2(268.,914.);
+            float2 coverage=fwidth(u)*freq;
+            float fibre=pulpNoise(u*freq)*(1.-smoothstep(.58,1.6,max(coverage.x,coverage.y)));
+            float grain=pulpNoise(u*float2(102.,148.));
+            float rim=1.-smoothstep(.001,.024,edge);
+            c*=1.+.045*fibre+.023*grain;
+            c*=1.-rim*float3(.017,.037,.073);
+        }
         if(_Satin>.5){
             float gloss=smoothstep(.80,1.0,saturate(dot(n,normalize(float3(-.19,.29,-1.)))));
             float reflectionBand=smoothstep(.31,.33,u.y-.57*u.x+n.x*1.4);

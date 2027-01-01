@@ -81,7 +81,7 @@ namespace Weijing.AfterClass
         }
         void BeginStudy(){
             departing=null;lowering=stow=turning=false;toBook=fromBook;
-            storyTime=downTime=bearing=tilt=0;magnification=1;hintAge=0;
+            storyTime=downTime=bearing=tilt=0;magnification=1;
             pageMotion=0;OpenDetail();
         }
         void LiftModel(Note model){
@@ -137,8 +137,6 @@ namespace Weijing.AfterClass
         }
         void StudyTick(float dt){
             storyTime+=dt;pageMotion=Mathf.Max(0,pageMotion-dt);
-            hintAge+=dt;
-            if(Input.mousePosition.y<Mathf.Max(43,Screen.height*.128f)&&!turning)hintAge=0;
             if(lowering){
                 downTime+=dt;
                 if(downTime>=.35f){
@@ -151,13 +149,13 @@ namespace Weijing.AfterClass
             if(CompareInput(dt))return;
             if(Press(KeyCode.Tab)){Lower(true);return;}
             if(Press(KeyCode.E)||Press(KeyCode.Escape)||Press(KeyCode.Return)||Input.GetMouseButtonDown(1)){Lower(false);return;}
-            if(Press(KeyCode.F)){hintAge=0;if(CanTake)TakeInHand();else Perform();return;}
-            if(Press(KeyCode.Space)){hintAge=0;if(CanUse)Perform();else if(Turnable)FlipPaper();else Lower(false);return;}
+            if(Press(KeyCode.F)){if(CanTake)TakeInHand();else Perform();return;}
+            if(Press(KeyCode.Space)){if(CanUse)Perform();else if(Turnable)FlipPaper();else Lower(false);return;}
             HandleItem(dt);
         }
         void RenderStudy(){
             grade.focusMask=null;
-            grade.study=mode==ScreenMode.Read?Weight:0;
+            grade.study=mode==ScreenMode.Read?.26f*Weight:0;
             grade.fixedStudy=mode==ScreenMode.Read&&!reading.portable;
             if(mode==ScreenMode.Walk&&hud&&rising<.28f&&aim is Note n&&n!=sim.exit){
                 var item=stage.Item(n,true);if(item)ContourOverlay(item);

@@ -12,13 +12,15 @@ namespace Weijing.Room307
         [System.NonSerialized] public bool title;
         [System.NonSerialized] public float titleClock,focalDistance;
         [System.NonSerialized] public float study;
-        [System.NonSerialized] public bool fixedStudy;
+        [System.NonSerialized] public bool fixedStudy,schoolFilm;
         void OnRenderImage(RenderTexture src,RenderTexture dst)
         {
             if(!filterShader||!filterShader.isSupported){Graphics.Blit(src,dst);return;}
             if(!fx)fx=new Material(filterShader){hideFlags=HideFlags.HideAndDontSave};
             fx.SetFloat("_Cool",cool);fx.SetFloat("_Exposure",exposure);
             fx.SetTexture("_Mask",focusMask?focusMask:Texture2D.blackTexture);
+            bool film=schoolFilm&&fx.passCount>=3;
+            fx.SetFloat("_SchoolFilm",film?1:0);
             fx.SetFloat("_Title",title?1:0);
             fx.SetFloat("_TitleTime",titleClock);
             fx.SetFloat("_FocusDistance",focalDistance);
@@ -27,7 +29,7 @@ namespace Weijing.Room307
             fx.SetFloat("_Fixed",fixedStudy?1:0);
             // Resolve the out-of-focus background once at reduced resolution. Keeping
             // the kernel fixed in screen space prevents crawling over the window bars.
-            if(study<=.001f||fx.passCount<3){Graphics.Blit(src,dst,fx,0);return;}
+            if((study<=.001f&&!film)||fx.passCount<3){Graphics.Blit(src,dst,fx,0);return;}
             int divisor=src.height<720?2:4;
             int w=Mathf.Max(1,src.width/divisor),h=Mathf.Max(1,src.height/divisor);
             var half=RenderTexture.GetTemporary(w,h,0,src.format);
@@ -35,7 +37,7 @@ namespace Weijing.Room307
             try{
                 half.filterMode=scratch.filterMode=FilterMode.Bilinear;
                 half.wrapMode=scratch.wrapMode=TextureWrapMode.Clamp;
-                float radius=.00446f*study*(fixedStudy?.81f:1);
+                float radius=film?Mathf.Lerp(.00265f,.0041f,study):.00446f*study*(fixedStudy?.81f:1);
                 fx.SetVector("_Spread",new Vector4(.25f/w,.25f/h,0,0));
                 Graphics.Blit(src,half,fx,1);
                 fx.SetVector("_Spread",new Vector4(radius*src.height/src.width,0,0,0));

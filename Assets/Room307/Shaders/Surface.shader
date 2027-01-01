@@ -29,7 +29,8 @@ Shader "Room307/Daylit surface"
   float4 _Tint, _Glow;
   half _Bump, _Metal, _Rough, _HasORM, _Outside, _Tile, _Tube, _Contact;
   half _RoomLights;
-  float _ChapterStage;
+  float _ChapterStage,_SchoolSeatsReady;
+  sampler2D _SchoolSeats;
   struct Input { float2 uv_MainTex;float3 worldPos;float facing:VFACE; };
   void surf(Input IN,inout SurfaceOutputStandard o)
   {
@@ -56,15 +57,20 @@ Shader "Room307/Daylit surface"
    ambient*=.81+.19*smoothstep(0.,.36,p.y+max(0.,corner));
    half contact=1;
    half3 reflection=0;
-   if(_Tile>.5&&interior>.5&&abs(p.y)<.01){
-    float2 d=p.xz;
-    float bank=clamp(round(d.x/2.34),-1.,1.)*2.34;
-    float x=abs(d.x-bank)-.352;
-    float z=d.y-(2.08-clamp(round((2.08-d.y)/1.08),0.,5.)*1.08);
-    float desk=dot(float2(x*2.46,z*2.86),float2(x*2.46,z*2.86));
-    float seat=dot(float2(x*3.0,(z+.446)*3.4),float2(x*3.0,(z+.446)*3.4));
-    float2 feet=abs(abs(float2(x,z)) - float2(.285,.188));
-    if(IN.worldPos.z< -5.61&&baseY<.05)contact=1-_Contact*(1-smoothstep(1.1,1.97,_ChapterStage))*(.35*exp(-desk)+.27*exp(-seat)+.4*exp(-145.*dot(feet,feet)));
+   bool floorTile=_Tile>.5&&interior>.5&&abs(p.y)<.01;
+   bool deskTop=interior>.5&&abs(p.y-.76)<.0016;
+   if(_SchoolSeatsReady>.5&&(floorTile||deskTop)&&baseY>=0.&&baseY<12.){
+    float2 slot=float2(1.+round(IN.worldPos.z/11.23),baseY*.25);
+    float2 address=(p.xz/float2(8.6,11.2)+.5+slot)/3.;
+    half2 occ=tex2Dlod(_SchoolSeats,float4(address,0,0)).rg;
+    contact=1.-_Contact*(floorTile?occ.r:occ.g);
+    if(deskTop){
+     // Soft handling marks and the grain under the varnish.
+     half wear=smoothstep(.12,.65,abs(albedo.r-albedo.b)+.3*albedo.g);
+     o.Smoothness=clamp(o.Smoothness+.055*wear-.025*(1.-wear),.06,.82);
+    }
+   }
+   if(floorTile){
     float3 ray=reflect(normalize(IN.worldPos-_WorldSpaceCameraPos),float3(0,1,0));
     float3 hit=p+ray*((-4.2-p.x)/min(-.02,ray.x));
     float b=abs(hit.z-clamp(round(hit.z/3.44),-1.,1.)*3.44);

@@ -35,6 +35,7 @@ namespace Weijing.AfterClass
         }
         T Keep<T>(T item) where T:Object {owned.Add(item);return item;}
         public void Dispose(){
+            ReleaseDesks();
             for(int n=owned.Count-1;n>=0;n--)if(owned[n])Object.Destroy(owned[n]);
             owned.Clear();
         }
@@ -60,6 +61,7 @@ namespace Weijing.AfterClass
                     var p=s.placements[index].p;
                     basis=Matrix4x4.TRS(XYZ(p),Rotation(p),Scale(p))*basis;
                 }
+                AddDesk(key,index,name,basis*target.localToWorldMatrix,batch);
                 foreach(var mf in target.GetComponentsInChildren<MeshFilter>(true)){
                     if(key!="fold"&&mf.transform.IsChildOf(nodes["Folded_Crane"]))continue;
                     var mats=mf.GetComponent<MeshRenderer>().sharedMaterials;
@@ -138,6 +140,7 @@ namespace Weijing.AfterClass
             tmp=GameObject.CreatePrimitive(PrimitiveType.Sphere);
             sphere=tmp.GetComponent<MeshFilter>().sharedMesh;tmp.SetActive(false);Object.Destroy(tmp);
             proof=Stock("Proofs","ffffff",.17f,.01f,true);
+            PrepareDesks(map);
             foreach(var zone in data.chunks){
                 var chunk=Group(zone.id,root);
                 chunks.Add((zone,chunk));var batch=new Dictionary<Material,Builder>();
@@ -172,6 +175,7 @@ namespace Weijing.AfterClass
                     gate=chunk.transform;gate.position=new Vector3(6.436f,12,-.584f);
                 }
             }
+            FinishDesks();
             foreach(var c in chunks)if(c.zone.focus=="P22"){
                 var r=c.obj.transform.Find(proof.name);
                 if(r)rankings.Add(r.GetComponent<Renderer>());
@@ -184,6 +188,22 @@ namespace Weijing.AfterClass
         public GameObject Item(Note note,bool activeOnly=false){
             foreach(var el in chunks)if(el.zone.focus==note.id&&(!activeOnly||el.obj.activeInHierarchy))return el.obj;
             return null;
+        }
+        // Use the dimensions and local orientation of the actual print in the room.
+        public bool PrintPose(Note note,out Vector3 point,out Quaternion rotation,out float span){
+            point=Vector3.zero;rotation=Quaternion.identity;span=0;
+            foreach(var pair in chunks){
+                if(pair.zone.focus!=note.id||!pair.obj.activeInHierarchy)continue;
+                foreach(var prop in pair.zone.props){
+                    if(!prop.t.StartsWith("$",StringComparison.Ordinal))continue;
+                    var p=prop.p;
+                    point=pair.obj.transform.TransformPoint(XYZ(p));
+                    rotation=pair.obj.transform.rotation*Rotation(p);
+                    span=Mathf.Max(p[3],p[5]);
+                    return true;
+                }
+            }
+            return false;
         }
         public Quaternion Pose(Note note){
             switch(note.pose){

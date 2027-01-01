@@ -9,11 +9,13 @@ namespace Weijing.AfterClass
     {
         Font typeface,inkFont,captionFont,keyFont;
         GUIStyle lettering;
-        Texture2D horizon,journal,slip;
+        Texture2D horizon;
+        readonly LocalMist pageMist=new LocalMist();
+        bool roomMist;
         ScreenMode confirmOrigin;
-        readonly Color cream=new Color(1,.975f,.92f),gold=new Color(.99f,.842f,.573f);
-        readonly Color ink=new Color(.098f,.191f,.255f),redInk=new Color(.62f,.214f,.144f);
-        readonly Color mutedInk=new Color(.26f,.366f,.384f);
+        readonly Color cream=new Color(.973f,.97f,.95f),gold=new Color(.75f,.868f,.924f);
+        readonly Color pearl=new Color(.778f,.821f,.849f);
+        readonly Color rule=new Color(.82f,.89f,.94f,.26f);
         float leafBeat;
         const int PerSpread=16;
         readonly List<Note> entries=new List<Note>();
@@ -27,10 +29,10 @@ namespace Weijing.AfterClass
                 float a=1f-Ease(j/127f);
                 horizon.SetPixel(0,j,new Color(.018f,.043f,.063f,.87f*a));
             }
-            horizon.Apply(false,true);
+            horizon.Apply(false,true);pageMist.Prepare();
         }
         void ReleaseWriting(){
-            if(journal)Destroy(journal);if(slip)Destroy(slip);if(horizon)Destroy(horizon);
+            pageMist.Dispose();if(horizon)Destroy(horizon);
             if(inkFont&&inkFont!=typeface)Destroy(inkFont);
             if(captionFont&&captionFont!=typeface)Destroy(captionFont);
             if(keyFont&&keyFont!=typeface)Destroy(keyFont);
@@ -53,15 +55,19 @@ namespace Weijing.AfterClass
             GUI.Label(r,s,lettering);
         }
         static bool Hot(Rect r){return r.Contains(Event.current.mousePosition)&&GUI.enabled;}
-        bool PaperButton(Rect r,string title,int size=31,TextAnchor align=TextAnchor.MiddleLeft,bool active=false){
-            bool hover=Hot(r);
-            Color c=active||hover?redInk:ink;
-            Label(r,title,size,c,align,false,inkFont);
-            if(hover||active){
-                float len=Mathf.Min(size*title.Length,r.width);
-                float x=align==TextAnchor.MiddleCenter?r.center.x-len*.5f:align==TextAnchor.MiddleRight?r.xMax-len:r.x;
-                Fill(new Rect(x,r.center.y+size*.62f,len,1.7f),new Color(c.r,c.g,c.b,.64f));
-            }
+        bool QuietButton(Rect r,string text,int size=23,bool selected=false){
+            bool on=selected||Hot(r);
+            if(on)Fill(new Rect(r.x-18,r.center.y,10,1.5f),gold);
+            Label(r,text,size,on?Color.white:pearl,TextAnchor.MiddleLeft,false,captionFont);
+            return GUI.Button(r,GUIContent.none,GUIStyle.none);
+        }
+        bool ItemAction(ref float right,float y,string key,string title){
+            float width=19*title.Length+key.Length*11+29;
+            right-=width+16;
+            var r=new Rect(right,y-22,width,44);
+            string s=key+"   "+title;
+            Label(new Rect(r.x+1,r.y+1,r.width,r.height),s,18,new Color(0,0,0,.83f),TextAnchor.MiddleRight,false,keyFont);
+            Label(r,s,18,Hot(r)?Color.white:cream,TextAnchor.MiddleRight,false,keyFont);
             return GUI.Button(r,GUIContent.none,GUIStyle.none);
         }
         void Whisper(float w,float y,string line,float opacity,int size=26){
@@ -103,27 +109,23 @@ namespace Weijing.AfterClass
             InHand(w,h);
             if(!hud)return;
             float a=Ease((timer-.2f)/.29f)*(lowering?1-Ease(downTime/.22f):1);
-            Fade(a);GUI.DrawTexture(new Rect(0,h*.69f,w,h*.31f),horizon);
+            Fade(a);
             if(photoMate){CompareFooter(w,h,a);return;}
             string thought=outcome??sim.Content(reading);
             bool old=departing!=null&&storyTime<.12f;
             float reveal=old?1-Ease(storyTime/.12f):Ease((storyTime-(departing==null?.36f:.12f))/.39f);
             if(Turnable&&ShowingReverse)thought=reading.id=="P13"?"说好了的。":reading.id=="P57"?"只写了一个字。":"最后那道题，倒是算完了。";
             if(zoomAim<=1.05f)Whisper(w,h*.862f,old?departing:thought,reveal,Screen.height<525?29:25);
-            bool enabled=GUI.enabled;GUI.enabled=!lowering&&timer>.28f;
-            float y=h-37,x=w-40;
-            float quiet=Ease((hintAge-(HasPair?4:2.4f))/.72f);
-            GUI.enabled=GUI.enabled&&quiet<.98f;
-            Fade(a*(1-quiet));
+            Fade(1);
+            if(lowering||timer<.30f||turning||Event.current.mousePosition.y<h-62)return;
+            float y=h-33,x=w-22;
             string exit=fromBook?"返回":stow?"收好":reading.portable?"放回":"返回";
-            if(KeyHint(x,y,"E",exit,out x))Lower(false);
-            if(HasPair&&KeyHint(x,y,"R","并排看",out x))ComparePhotos();
-            if(CanTake&&KeyHint(x,y,"F","收进书包",out x))TakeInHand();
-            if(CanUse&&KeyHint(x,y,CanTake?"Space":"F",sim.Verb(reading),out x))Perform();
-            else if(Turnable&&KeyHint(x,y,"Space",ShowingReverse?"看正面":"翻到背面",out x))FlipPaper();
-            string guide=macro?"滚轮细看":magnification>1.14f&&face?"拖动纸面    ·    滚轮缩放":board?"滚轮细看":"按住左键旋看    ·    滚轮缩放";
-            if(x>355&&Event.current.mousePosition.y>h*.86f&&Screen.height>=490)Label(new Rect(40,y-20,x-52,40),guide,17,new Color(.95f,.96f,.98f,.78f),TextAnchor.MiddleLeft,false,keyFont);
-            GUI.enabled=enabled;Fade(1);
+            if(ItemAction(ref x,y,"E",exit))Lower(false);
+            if(HasPair&&ItemAction(ref x,y,"R","并排看"))ComparePhotos();
+            if(CanTake&&ItemAction(ref x,y,"F","收进书包"))TakeInHand();
+            if(CanUse){
+                if(ItemAction(ref x,y,CanTake?"Space":"F",sim.Verb(reading)))Perform();
+            }else if(Turnable&&ItemAction(ref x,y,"Space",ShowingReverse?"看正面":"翻到背面"))FlipPaper();
         }
         void RefreshPocket(){
             entries.Clear();
@@ -140,90 +142,89 @@ namespace Weijing.AfterClass
             int before=leafIndex;leafIndex+=dir;RefreshPocket();
             if(before!=leafIndex){leafBeat=timer;Fx("Rustle",.24f,1.13f);}
         }
-        void PaperAt(float w,float h,Texture2D stock,float target,float lift){
-            float s=Mathf.Min(w/stock.width,h*target/stock.height);
-            float x=(w-stock.width*s)*.5f,y=(h-stock.height*s)*.5f+lift;
-            Fill(new Rect(x+7,y+10,stock.width*s,stock.height*s),new Color(0,0,0,.254f));
-            GUI.DrawTexture(new Rect(x,y,stock.width*s,stock.height*s),stock);
-        }
         void Notes(float w,float h){
-            if(!journal)journal=ChapterArtifacts.Load("Index");
-            float a=Ease(timer/.35f);
-            Fill(new Rect(0,0,w,h),new Color(.013f,.036f,.053f,a*.63f));
+            float a=Ease(timer/.24f);
+            Fill(new Rect(0,0,w,h),new Color(.018f,.04f,.06f,a*.73f));
+            if(roomMist)pageMist.Draw(w,h,new Vector2(.32f,.22f),timer/.68f);
             Fade(a);
-            float rise=(1-a)*59;
             var m=GUI.matrix;
-            float s=Mathf.Min(w*.92f/1660,h*.855f/1060);
-            float top=(h-s*1060)*.5f-14+rise;
-            GUI.matrix=m*Matrix4x4.TRS(new Vector3((w-s*1660)*.5f,top,0),Quaternion.identity,new Vector3(s,s,1));
-            PaperAt(1660,1060,journal,1,0);
-            if(PaperButton(new Rect(941,87,125,94),"手记",38,TextAnchor.MiddleCenter,!bagOnly)) {if(bagOnly)SwitchPocket();}
-            if(PaperButton(new Rect(1260,87,125,94),"书包",38,TextAnchor.MiddleCenter,bagOnly)) {if(!bagOnly)SwitchPocket();}
+            float s=Mathf.Min(w*.865f/1000,h*.83f/650);
+            GUI.matrix=m*Matrix4x4.TRS(new Vector3((w-s*1000)*.5f,(h-s*650)*.5f+8*(1-a),0),Quaternion.identity,new Vector3(s,s,1));
+            if(QuietButton(new Rect(0,0,119,64),"手  记",32,!bagOnly)&&bagOnly)SwitchPocket();
+            if(QuietButton(new Rect(148,0,124,64),"书  包",32,bagOnly)&&!bagOnly)SwitchPocket();
+            int pages=Mathf.Max(1,(entries.Count+PerSpread-1)/PerSpread);
+            Label(new Rect(580,6,420,54),"九 月     /     "+entries.Count+" 件        "+(leafIndex+1)+"  /  "+pages,19,gold,TextAnchor.MiddleRight);
+            Fill(new Rect(0,80,1000,1),rule);
             int start=leafIndex*PerSpread;
-            if(entries.Count==0){
-                Label(new Rect(261,227,477,72),bagOnly?"只有几张糖纸。":"今天还没写下什么。",37,ink,TextAnchor.MiddleLeft,false,inkFont);
-            }
-            Fade(a*(.56f+.44f*Ease((timer-leafBeat)/.22f)));
+            if(entries.Count==0)Label(new Rect(0,132,630,66),bagOnly?"只有几张糖纸。":"今天还没写下什么。",26,cream,TextAnchor.MiddleLeft,false,inkFont);
+            Fade(a*(.65f+.35f*Ease((timer-leafBeat)/.19f)));
             for(int j=0;j<PerSpread&&start+j<entries.Count;j++){
                 var note=entries[start+j];
-                int x=107+(j/8)*791,y=220+82*(j%8);
-                Rect row=new Rect(x,y,640,82);
+                float x=(j/8)*536,y=100+57*(j%8);
+                var row=new Rect(x,y,464,56);
                 bool hover=Hot(row);
-                if(hover)Fill(row,new Color(.61f,.44f,.18f,.11f));
-                Label(new Rect(x+6,y,120,82),note.x>12?"楼梯":(2600+note.r).ToString(),32,mutedInk,TextAnchor.MiddleCenter,false,inkFont);
-                Label(new Rect(x+162,y,451,82),note.title,36,hover?redInk:ink,TextAnchor.MiddleLeft,false,inkFont);
-                if(sim.Carried(note))Label(new Rect(x+584,y,57,82),"收",26,redInk,TextAnchor.MiddleCenter,false,inkFont);
-                if(GUI.Button(row,GUIContent.none,GUIStyle.none)){Read(note,true);break;}
+                if(hover)Fill(new Rect(x-14,y+20,1.5f,16),cream);
+                Label(new Rect(x,y,80,56),note.r>0?(2600+note.r).ToString():note.x>12?"楼梯":"走廊",18,gold);
+                Label(new Rect(x+84,y,320,56),note.title,24,hover?Color.white:cream);
+                if(sim.Carried(note))Label(new Rect(x+404,y,60,56),"在包里",16,pearl,TextAnchor.MiddleRight);
+                if(GUI.Button(row,GUIContent.none,GUIStyle.none)){
+                    var pick=GUI.matrix.MultiplyPoint3x4(new Vector3(x+142,y+28,0));
+                    Read(note,true);
+                    origin=new Vector3(pick.x/Screen.width,1-pick.y/Screen.height,1);
+                    break;
+                }
             }
             Fade(a);
-            if(start>0&&PaperButton(new Rect(115,898,158,77),"前一页",33))TurnLeaf(-1);
-            if(start+PerSpread<entries.Count&&PaperButton(new Rect(1167,898,191,77),"后一页",33,TextAnchor.MiddleCenter))TurnLeaf(1);
-            for(int i=0;i<2;i++)Label(new Rect(319+i*791,902,204,76),"—  "+(leafIndex*2+i+1)+"  —",28,mutedInk,TextAnchor.MiddleCenter);
-            GUI.matrix=m;
-            Label(new Rect(46,h-61,w-280,57),"F   "+(bagOnly?"手记":"书包")+(entries.Count>16?"        滚轮  翻页":""),18,cream,TextAnchor.MiddleLeft,false,keyFont);
-            if(KeyHint(w-42,h-34,"Tab","合上",out _))Walk();
-            Fade(1);
+            Fill(new Rect(0,572,1000,1),rule);
+            if(start>0&&QuietButton(new Rect(0,588,120,55),"前一页",19))TurnLeaf(-1);
+            if(start+PerSpread<entries.Count&&QuietButton(new Rect(153,588,120,55),"后一页",19))TurnLeaf(1);
+            Label(new Rect(306,589,507,53),"F    切换"+(pages>1?"        滚轮    翻页":""),17,pearl,TextAnchor.MiddleRight,false,keyFont);
+            if(QuietButton(new Rect(892,588,108,55),"Tab   合上",19))Walk();
+            GUI.matrix=m;Fade(1);
         }
-        void InkSlider(float y,string word,ref float value,float lo,float hi){
-            Label(new Rect(144,y-39,292,78),word,38,ink,TextAnchor.MiddleLeft,false,inkFont);
-            float t=(value-lo)/(hi-lo);
-            var track=new Rect(469,y-34,585,68);
+        void InkSlider(float x,float y,string word,ref float value,float lo,float hi){
+            Label(new Rect(x,y-22,146,44),word,21,cream);
+            var track=new Rect(x+149,y-21,264,42);
             var e=Event.current;int id=GUIUtility.GetControlID(FocusType.Passive);
             if(e.type==EventType.MouseDown&&e.button==0&&track.Contains(e.mousePosition)){GUIUtility.hotControl=id;e.Use();}
             if(GUIUtility.hotControl==id){
-                t=Mathf.Clamp01((e.mousePosition.x-track.x)/track.width);value=Mathf.Lerp(lo,hi,t);
+                value=Mathf.Lerp(lo,hi,Mathf.Clamp01((e.mousePosition.x-track.x)/track.width));
                 if(e.type==EventType.MouseUp){GUIUtility.hotControl=0;e.Use();}
             }
-            Fill(new Rect(track.x,y-3,track.width,3),new Color(.29f,.37f,.36f,.48f));
-            Fill(new Rect(track.x,y-3,track.width*t,4),ink);
-            float x=track.x+track.width*t;
-            Label(new Rect(x-29,y-38,58,76),"●",34,redInk,TextAnchor.MiddleCenter,false,keyFont);
+            float t=Mathf.InverseLerp(lo,hi,value);
+            Fill(new Rect(track.x,y,track.width,1),rule);
+            Fill(new Rect(track.x,y,track.width*t,1.5f),gold);
+            Fill(new Rect(track.x+track.width*t-1,y-7,2,15),cream);
+            Label(new Rect(track.xMax+15,y-22,70,44),Mathf.RoundToInt(value*100)+"%",16,pearl,TextAnchor.MiddleRight,false,keyFont);
         }
         void Confirm(){confirmOrigin=mode;Change(ScreenMode.Confirm);}
         void Pages(float w,float h){
             if(mode==ScreenMode.Book){Notes(w,h);return;}
-            float a=Ease(timer/.28f);
-            if(!slip)slip=ChapterArtifacts.Load("Ledger");
-            Fill(new Rect(0,0,w,h),new Color(.014f,.043f,.064f,a*.68f));
-            var m=GUI.matrix;Fade(a);
-            float s=Mathf.Min(w*.8f/1260,h*.68f/788);
-            GUI.matrix=m*Matrix4x4.TRS(new Vector3((w-s*1260)*.5f,(h-s*788)*.5f+26*(1-a),0),Quaternion.identity,new Vector3(s,s,1));
-            GUIUtility.RotateAroundPivot(-1.35f,new Vector2(630,394));
-            Fill(new Rect(11,13,1260,788),new Color(0,0,0,.25f));GUI.DrawTexture(new Rect(0,0,1260,788),slip);
+            float a=Ease(timer/.22f);
+            // Hold the same shade during confirmation. Only the lettering changes.
+            Fill(new Rect(0,0,w,h),new Color(.012f,.032f,.05f,roomMist?a*.64f:.64f));
+            float x=w*.116f,y=h*.5f-292+(1-a)*7;
+            if(roomMist)pageMist.Draw(w,h,new Vector2((x+99)/w,(y+119)/h),timer/.69f);
+            Fade(a);
+            Label(new Rect(x,y,480,35),"第 一 章      /      九 月",18,gold);
             if(mode==ScreenMode.Pause){
-                Label(new Rect(143,115,724,77),"课间",57,ink,TextAnchor.MiddleLeft,false,inkFont);
-                InkSlider(293,"音量",ref volume,0,1);InkSlider(371,"视角灵敏度",ref mouse,.3f,2f);
-                if(PaperButton(new Rect(145,503,401,76),"回到本层入口",37))Recover();
-                else if(PaperButton(new Rect(145,580,401,76),"重新开始",37))Confirm();
-                else if(PaperButton(new Rect(145,657,401,76),"继续",41,TextAnchor.MiddleLeft,true))Walk();
-                Label(new Rect(542,503,379,76),"Tab  手记    H  隐藏界面",26,mutedInk,TextAnchor.MiddleLeft,false,inkFont);
+                Label(new Rect(x-3,y+40,480,89),"课 间",48,cream);
+                Fill(new Rect(x,y+151,496,1),rule);
+                InkSlider(x,y+196,"音量",ref volume,0,1);
+                InkSlider(x,y+249,"视角灵敏度",ref mouse,.3f,2f);
+                if(QuietButton(new Rect(x,y+302,320,55),"继续",27,true))Walk();
+                else if(QuietButton(new Rect(x,y+362,320,54),"回到本层入口"))Recover();
+                else if(QuietButton(new Rect(x,y+420,320,54),"重新开始"))Confirm();
+                Fill(new Rect(x,y+505,496,1),rule);
+                Label(new Rect(x,y+519,808,36),"Tab   手记       H   隐藏文字       E   查看或放回       F   收起或使用",17,pearl,TextAnchor.MiddleLeft,false,keyFont);
+                Label(new Rect(x,y+555,808,36),"左键拖动   旋看或叠照       滚轮   缩放       空格   使用或翻面       R   对照照片",17,pearl,TextAnchor.MiddleLeft,false,keyFont);
             }else{
-                Label(new Rect(148,192,1001,76),"回到九月的午后？",51,ink,TextAnchor.MiddleLeft,false,inkFont);
-                Label(new Rect(148,349,932,76),"重新开始会清空这一次的进度。",34,ink,TextAnchor.MiddleLeft,false,inkFont);
-                if(PaperButton(new Rect(148,580,214,76),"取消",38,TextAnchor.MiddleLeft,true))Change(confirmOrigin);
-                else if(PaperButton(new Rect(505,580,301,76),"重新开始",38))NewStory();
+                Label(new Rect(x,y+79,640,85),"回到九月的午后？",43,cream);
+                Label(new Rect(x,y+198,640,60),"重新开始会清空这一次的进度。",23,pearl);
+                if(QuietButton(new Rect(x,y+313,166,64),"取消",24,true))Change(confirmOrigin);
+                else if(QuietButton(new Rect(x+216,y+313,256,64),"重新开始",24))NewStory();
             }
-            GUI.matrix=m;Fade(1);
+            Fade(1);
         }
         void OnGUI(){
             if(!ready)return;
@@ -241,7 +242,12 @@ namespace Weijing.AfterClass
                 float depth=.50f*(1-aperture)*h;
                 Fill(new Rect(0,0,w,h),new Color(.026f,.052f,.091f,1-aperture));
                 Fill(new Rect(0,0,w,depth),Color.black);Fill(new Rect(0,h-depth,w,depth),Color.black);
-            }else if(mode==ScreenMode.Crossing)Fill(new Rect(0,0,w,h),new Color(.96f,.98f,.985f,fogFade));
+            }else if(mode==ScreenMode.Crossing){
+                Vector3 exit=eyes.WorldToViewportPoint(new Vector3(sim.exit.x,sim.exit.z,sim.exit.y));
+                pageMist.Draw(w,h,new Vector2(exit.x,1-exit.y),fogFade);
+                // Match the exam hall's dark entry without a white exposure jump.
+                Fill(new Rect(0,0,w,h),new Color(.013f,.025f,.039f,Ease((timer-1.48f)/.46f)));
+            }
             else if(mode==ScreenMode.Read)Inspect(w,h);
             else if(mode==ScreenMode.Intro)StartPage(w,h);
             else Pages(w,h);

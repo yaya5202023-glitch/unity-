@@ -1,4 +1,4 @@
-"""Restore a checked v0.9.1 tree from the local Unity project archive. Offline only."""
+"""Restore a checked v0.9.2 tree from the local Unity project archive. Offline only."""
 import argparse
 from contextlib import ExitStack
 from hashlib import sha256
@@ -35,6 +35,14 @@ def manifest():
     if len(patch) != 12 or not patch.keys() <= tracked:
         raise ValueError("Incomplete or untracked v0.9.1 patch")
     files.update(patch)
+    classroom = checksums("patch-0.9.2.sha256")
+    extra = classroom.keys() - files.keys()
+    if len(classroom) != 30 or len(extra) != 10 or (classroom.keys() - tracked) != extra:
+        raise ValueError("Incomplete v0.9.2 patch or conflict with a source asset")
+    if any(not path.startswith("Assets/Chapter/") for path in extra):
+        raise ValueError("Unknown v0.9.2 resource path")
+    files.update(classroom)
+    tracked.update(classroom)
     return files, tracked
 
 
@@ -71,7 +79,7 @@ def restore(source, output, files, tracked):
         if output.exists() or output.is_symlink():
             raise ValueError("Destination already exists.")
         stage.rename(output)
-    print(f"Verified {len(files)} files ({len(tracked)} from Git). Restored v0.9.1 to {output}")
+    print(f"Verified {len(files)} files ({len(tracked)} from Git). Restored v0.9.2 to {output}")
 
 
 def main():
@@ -86,7 +94,7 @@ def main():
             parser.error("--verify requires a single project directory")
         for name, digest in files.items():
             checked(name, (args.source / name).read_bytes(), digest)
-        print(f"Verified {len(files)} files against v0.9.1.")
+        print(f"Verified {len(files)} files against v0.9.2.")
     else:
         if args.output is None:
             parser.error("missing output directory")

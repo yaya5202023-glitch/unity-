@@ -116,7 +116,7 @@ namespace Weijing.AfterClass
             view=Child("握持",sight.transform);
             SetupNight();LoadWave(filter);Dress();MakeSounds();MakeArmory();MakeRooms();MakeMemories();MakeThreats();MakeFX();
             starting=true;Spawn(false);ready=true;
-            Debug.Log("EXAM / entered room "+(2701+here)+" / slots "+bays.Length+" / 0.9.1 / FBX="+detailedRifle);
+            Debug.Log("EXAM / entered room "+(2701+here)+" / slots "+bays.Length+" / "+Application.version+" / FBX="+detailedRifle);
         }
         void Rebuilt(Font f){if(f==font&&letters)letters.mainTexture=font.material.mainTexture;}
         void Save(){
@@ -144,7 +144,7 @@ namespace Weijing.AfterClass
             yaw=0;tilt=2;stride=pace=run=duck=lean=land=vertical=0;
             footIndex=0;lastStep=-1;
             t=0;ResetWeather();health=retry||data.sanity<=0?100:Mathf.Clamp(data.sanity,1,100);
-            showID=readingNote=false;finishTime=0;sight.farClipPlane=2.5f;
+            showID=readingNote=puttingAway=false;finishTime=0;sight.farClipPlane=2.5f;
             waitingInHall=false;apparition.gameObject.SetActive(false);bruise=blink=0;still=0;grace=3.3f;
             intro=retry?.35f:1;skip=.35f;
             paused=confirm=ending=failed=settings=controls=false;bagPage=noteIndex=0;
@@ -172,7 +172,7 @@ namespace Weijing.AfterClass
             gameObject.SetActive(false);close(vol,sensitivity);Destroy(gameObject);
         }
         void OnDestroy(){
-            actor?.Dispose();Font.textureRebuilt-=Rebuilt;
+            menuMist.Dispose();actor?.Dispose();Font.textureRebuilt-=Rebuilt;
             foreach(var item in owned)if(item)Destroy(item);
         }
         void OnApplicationQuit(){Save();}
@@ -190,7 +190,11 @@ namespace Weijing.AfterClass
                 return;
             }
             if(readingNote){
-                if(Down(KeyCode.E)||Down(KeyCode.F)||Down(KeyCode.Return)||Down(KeyCode.Escape)||Input.GetMouseButtonDown(0))CloseNote();
+                if(puttingAway){
+                    if(Time.unscaledTime-pocketAt>=.28f)CloseNote();
+                }else if(Down(KeyCode.E)||Down(KeyCode.F)||Down(KeyCode.Return)||Down(KeyCode.Escape)||Input.GetMouseButtonDown(0)||Input.GetMouseButtonDown(1)){
+                    pocketStart=LetterWeight;puttingAway=true;pocketAt=Time.unscaledTime;
+                }
                 return;
             }
             if(failed||ending){

@@ -51,7 +51,7 @@ namespace Weijing.AfterClass
             var args=Environment.GetCommandLineArgs();
             int arg=Array.IndexOf(args,"-exam-qa-output");
             if(arg>=0&&arg+1<args.Length)folder=Path.GetFullPath(args[arg+1]);
-            else folder=Path.Combine(Application.persistentDataPath,"ExamChecks091");
+            else folder=Path.Combine(Application.persistentDataPath,"ExamChecks092");
             #endif
             Application.runInBackground=true;Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder,"result.txt"),"RUNNING");
@@ -215,6 +215,8 @@ namespace Weijing.AfterClass
             AssertQA(RenderSettings.ambientLight.maxColorComponent==0&&RenderSettings.reflectionIntensity==0,"no global ambient or reflection probe light");
             AssertQA(interior.shader.isSupported&&Find(0).activeShell!=null&&Find(0).lastLevel>0,"night paint and bay circuit");
             AssertQA(!UsesMist(3)&&!UsesMist(4)&&UsesMist(1)&&UsesMist(2)&&FogWeight(.16f)>.99f&&FogWeight(.53f)==0,"no inventory pickup / speech flash");
+            AssertQA(MistBetween(0,1)&&MistBetween(2,0)&&!MistBetween(1,4)&&!MistBetween(4,0)&&!MistBetween(3,2),"mist restricted to menus");
+            AssertQA(!mistGrade.schoolFilm&&LocalMist.MaxOpacity<=.16f,"exam exposure independent of school");
             foreach(var glove in gloves)AssertQA(glove!=null&&glove.vertexCount>3000&&glove.triangles.Length>20000,"smooth glove surface");
             AssertQA(paintShader&&paintShader.isSupported&&roomShader&&roomShader.isSupported,"night materials");
             AssertQA(optics.shader.isSupported&&rainGlass.shader.isSupported&&floorFinish.shader.isSupported,"storm glass and wet stone");
@@ -327,6 +329,7 @@ namespace Weijing.AfterClass
                 var room=Find(i);
                 Stand(8.78f*room.side,Span*i+2.24f,180,30);
                 UseRoom(true);AssertQA(readingNote&&openPage==i/2,"note "+i);
+                AssertQA(!puttingAway&&LetterWeight==1&&Overlay==4,"physical note in hand");
                 if(i==0){
                     AssertQA(health==97,"reading the first note costs three");
                     yield return TakeShot("letter");

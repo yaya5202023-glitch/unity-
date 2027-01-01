@@ -55,7 +55,7 @@ namespace Weijing.AfterClass
             stage=new ChapterWorld(map,data,transform);
             eyes=demo.eyes;eyes.transform.SetParent(transform,false);
             eyes.fieldOfView=59;eyes.nearClipPlane=.028f;
-            grade=eyes.GetComponent<RoomGrade>();
+            grade=eyes.GetComponent<RoomGrade>();grade.schoolFilm=true;
             InitializeStudy();
             xing=new XingBody(transform);
             foreach(var l in map.GetComponentsInChildren<Light>(true)){
@@ -119,6 +119,9 @@ namespace Weijing.AfterClass
         }
         void Change(ScreenMode next)
         {
+            bool menu=next==ScreenMode.Book||next==ScreenMode.Pause;
+            // Opening an item from the notebook and returning it never starts a veil.
+            roomMist=menu&&mode==ScreenMode.Walk;
             rising=next==ScreenMode.Walk&&mode==ScreenMode.Intro?1:0;mode=next;timer=0; if(next==ScreenMode.Book){leafBeat=0;RefreshPocket();}
 #if UNITY_EDITOR
             if(checking)return;
@@ -192,7 +195,7 @@ namespace Weijing.AfterClass
             eyes.fieldOfView=59-21*zoom;
             xing.Show(p,elapsed,z,stride,inWorld&&rising<.22f,eyes.fieldOfView);
             float k=Ease(rising);
-            eyes.transform.SetPositionAndRotation(new Vector3(Mathf.Lerp(p.x,-1.971f,k),z+eye+(inWorld?stride.Lift+stride.Bob:0),Mathf.Lerp(p.y,-15.13f,k)),
+            eyes.transform.SetPositionAndRotation(new Vector3(Mathf.Lerp(p.x,-1.971f,k),z+eye+(inWorld||mode==ScreenMode.Read||mode==ScreenMode.Confirm?stride.Lift+stride.Bob:0),Mathf.Lerp(p.y,-15.13f,k)),
                 Quaternion.Euler(-Mathf.Lerp(p.pitch,-.085f,k)*Mathf.Rad2Deg,Mathf.Lerp(p.yaw,.255f,k)*Mathf.Rad2Deg,roll*Mathf.Rad2Deg));
             if(AtTitle)FrameTitle();
             else if(mode==ScreenMode.Crossing){
@@ -205,7 +208,7 @@ namespace Weijing.AfterClass
             float a=Ease(z*.25f),b=Ease(z*.25f-1);
             Shader.SetGlobalFloat("_ChapterStage",a+b);
             Shader.SetGlobalFloat("_WakeBlur",mode==ScreenMode.Eyes?1-Ease((timer-1.6f)/4.9f):0);
-            grade.cool=.19f+.58f*a+.12f*b;grade.exposure=1.05f-.045f*a+.27f*b;
+            grade.cool=.20f+.49f*a+.14f*b;grade.exposure=1.02f-.053f*a+.19f*b;
             if(sun)sun.intensity=3.65f-2.08f*a-.95f*b;
             RenderSettings.fogDensity=.018f+.016f*a+.082f*b;
             var col=Color.Lerp(Color.Lerp(new Color(.83f,.92f,.994f),new Color(.744f,.823f,.885f),a),new Color(.968f,.98f,.982f),b);

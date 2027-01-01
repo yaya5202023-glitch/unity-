@@ -22,20 +22,32 @@ namespace Weijing.AfterClass
             }
             idPicture.SetPixels32(px);idPicture.Apply(false,true);
         }
+        Texture2D stationery;
+        Vector2 letterOrigin;
+        bool puttingAway;
+        float pickedAt,pocketAt,pocketStart;
+        float LetterWeight=>test?1:Ease((Time.unscaledTime-pickedAt)/.39f);
         void LetterView(float w,float h){
-            float x=w*.5f-335,y=h*.5f-230;
-            RectInk(0,0,w,h,new Color(.014f,.027f,.054f,.74f));
-            RectInk(x+6,y+9,670,460,Alpha(coal,.71f));
-            RectInk(x,y,670,460,new Color(.928f,.926f,.883f));
-            RectInk(x+73,y,1,460,Alpha(stamp,.27f));
-            Word(Letters[openPage],x+94,y+31,470,49,29,coal,TextAnchor.MiddleLeft,false,serif);
-            Word("27  /  0"+(openPage+1),x+466,y+34,155,39,15,stamp,TextAnchor.MiddleRight,false);
+            if(!stationery)stationery=Keep(ChapterArtifacts.Load("Verso"));
+            float t=puttingAway?pocketStart:LetterWeight;
+            float away=puttingAway?Ease((Time.unscaledTime-pocketAt)/.28f):0;
+            Vector2 pos=Vector2.Lerp(letterOrigin,new Vector2(.5f,.48f),t);
+            pos=Vector2.Lerp(pos,new Vector2(.31f,1.22f),away);
+            float scale=Mathf.Lerp(.095f,1.14f,t)*(1-away*.82f);
+            var saved=GUI.matrix;
+            GUI.matrix=saved*Matrix4x4.TRS(V(pos.x*w,pos.y*h,0),Quaternion.Euler(0,0,Mathf.Lerp(-11,-1.6f,t)+7*away),V(scale,scale,1));
+            const float x=-335,y=-213;
+            RectInk(x+5,y+8,670,426,Alpha(coal,.27f));
+            GUI.DrawTexture(new Rect(x,y,670,426),stationery);
+            RectInk(x+69,y,1,426,Alpha(stamp,.25f));
+            Word(Letters[openPage],x+94,y+28,537,47,28,coal,TextAnchor.MiddleLeft,false,serif);
             for(int i=0;i<6;i++){
-                RectInk(x+39,y+130+40*i,588,1,Alpha(coal,.19f));
-                Word(Notes[openPage][i],x+94,y+93+40*i,521,39,19,coal,TextAnchor.MiddleLeft,false,serif);
+                float line=y+91+40*i;
+                RectInk(x+39,line+37,588,1,Alpha(coal,.16f));
+                Word(Notes[openPage][i],x+94,line,539,39,19,coal,TextAnchor.MiddleLeft,false,serif);
             }
-            Word("夹页    "+Objects[openPage],x+94,y+377,267,44,17,stamp,TextAnchor.MiddleLeft,false);
-            Word("E    收好",x+405,y+377,208,44,17,coal,TextAnchor.MiddleRight,false);
+            Word(Objects[openPage],x+94,y+350,501,40,18,stamp,TextAnchor.MiddleRight,false,serif);
+            GUI.matrix=saved;
         }
         void Pass(float x,float y){
             ShowPass();

@@ -63,7 +63,7 @@ namespace Weijing.AfterClass
             if(wordmark)GUI.DrawTexture(area,wordmark,ScaleMode.ScaleToFit,true);
             else Label(area,"放学以后",Mathf.RoundToInt(width*.196f),cream,TextAnchor.MiddleCenter);
             int font=Mathf.RoundToInt(tall?w*.0376f:Mathf.Clamp(w*.0123f,17,24));
-            string prompt=HasResume?"点击继续":"点击开始";
+            string prompt=HasResume?"点击任意位置继续":"点击任意位置开始";
             float y=h*(tall?.90f:.92f)-font,space=font*1.36f;
             Fade(a*(.89f-.11f*Mathf.Cos(elapsed*1.428f)));
             for(int i=0;i<prompt.Length;i++){
@@ -82,9 +82,9 @@ namespace Weijing.AfterClass
             var second=ExamRect(w,h);
             bool over=Hot(second);
             Fade(a);
-            Fill(second,new Color(.034f,.084f,.1f,over?.78f:.51f));
-            Fill(new Rect(second.x,second.y,2,second.height),gold);
-            Label(second,"2    第二章  ·  混乱的考场",19,over?gold:cream,TextAnchor.MiddleCenter,false,keyFont);
+            Label(new Rect(second.x+1,second.y+2,second.width,second.height),"2    第二章  ·  混乱的考场",19,new Color(.012f,.026f,.038f,.88f),TextAnchor.MiddleCenter,false,keyFont);
+            Label(second,"2    第二章  ·  混乱的考场",19,over?Color.white:cream,TextAnchor.MiddleCenter,false,keyFont);
+            Fill(new Rect(second.center.x-(over?91:32),second.yMax-4,over?182:64,1),gold);
             Fade(1);
             if(leaving)Fill(new Rect(0,0,w,h),new Color(.027f,.066f,.083f,fade));
         }

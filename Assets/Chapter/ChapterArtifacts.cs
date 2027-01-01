@@ -83,24 +83,17 @@ namespace Weijing.AfterClass
                     (back?1:-1)*z+edge*.004f*Mathf.Sin(8*y+x*4));
             });
         }
-        // A turned profile with bevelled ends. The chalk's broken end and paired
-        // indentations in the pen cap catch the light when the player rotates them.
-        public static Mesh Barrel(bool chalk){
-            int rings=chalk?39:115;
-            return Patch(chalk?"白粉笔":"钢笔",rings,40,(u,v)=>{
+        public static Mesh Chalk(){
+            const int rings=39;
+            return Patch("白粉笔",rings,40,(u,v)=>{
                 float a=v*Mathf.PI*2,c=Mathf.Cos(a),s=Mathf.Sin(a);
                 float t=u*(rings-2f)/(rings-4f)-1f/(rings-4f);
                 float x=Mathf.Clamp01(t)-.5f;
-                float r=chalk?.0068f+.0007f*x:(x>.069f?.00745f:.00625f);
-                if(chalk)r+=.00028f*Mathf.Sin(a*7+2*u)*Mathf.Cos(a*4+9*u);
-                else if(x>.23f){
-                    float cut=Mathf.Max(0,Mathf.Cos(145*x)) * Mathf.Pow(Mathf.Abs(s),11);
-                    r-=.00088f*cut;
-                }
+                float r=.0068f+.0007f*x+.00028f*Mathf.Sin(a*7+2*u)*Mathf.Cos(a*4+9*u);
                 if(t<0||t>1)r*=.73f;
                 if(u==0||u==1)r=0;
-                float l=x*(chalk?.085f:.139f);
-                if(chalk&&x>.46f)l+=.0028f*(s+Mathf.Cos(5*a)*.53f)*r/.007f;
+                float l=x*.085f;
+                if(x>.46f)l+=.0028f*(s+Mathf.Cos(5*a)*.53f)*r/.007f;
                 return new Vector3(l,r*c,r*s);
             });
         }
@@ -176,21 +169,11 @@ namespace Weijing.AfterClass
             }
             if(id=="P10"){
                 holder.localRotation=Quaternion.Euler(0,19,0);
-                Detail(holder,Part("chalk",()=>ChapterArtifacts.Barrel(true)),Stock("白垩","e8e5db",.04f),Vector3.zero,Vector3.one);
+                Detail(holder,Part("chalk",ChapterArtifacts.Chalk),Stock("白垩","e8e5db",.04f),Vector3.zero,Vector3.one);
                 return true;
             }
             holder.localRotation=Quaternion.Euler(0,-119,0);
-            Detail(holder,Part("pen",()=>ChapterArtifacts.Barrel(false)),Stock("蓝漆","153971",.63f,.25f),Vector3.zero,Vector3.one);
-            var chrome=Stock("笔夹","c3c5be",.86f,.78f);
-            var ring=Part("ring",()=>ChapterArtifacts.Patch("镍环",4,36,(x,y)=>{
-                float phi=y*2*Mathf.PI;
-                float r=(x==0||x==1)?.0063f:.0077f;
-                return new Vector3((x-.5f)*.003f,Mathf.Cos(phi)*r,Mathf.Sin(phi)*r);
-            }));
-            foreach(float d in new[]{.011f,.015f,.065f,-.064f})Detail(holder,ring,chrome,new Vector3(d,0,0),Vector3.one*(d<0?.84f:1));
-            Detail(holder,cube,chrome,new Vector3(.041f,.0083f,0),new Vector3(.047f,.0012f,.0038f));
-            Detail(holder,sphere,chrome,new Vector3(.0202f,.0075f,0),new Vector3(.0041f,.0036f,.0039f));
-            Detail(holder,cube,chrome,new Vector3(.062f,.0071f,0),new Vector3(.003f,.0024f,.0037f));
+            Detail(holder,propsKit[3],deskStock,Vector3.zero,Vector3.one);
             return true;
         }
     }

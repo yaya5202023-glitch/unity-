@@ -103,7 +103,7 @@ namespace Weijing.AfterClass
             Settle();
         }
         void Settle(float age=1.74f){
-            timer=storyTime=age;pageMotion=0;hintAge=age;bearing=turnAim;Sync();
+            timer=storyTime=age;pageMotion=0;bearing=turnAim;Sync();
         }
         IEnumerator Snap(string file){
             Sync();yield return null;yield return new WaitForEndOfFrame();
@@ -113,10 +113,21 @@ namespace Weijing.AfterClass
         }
         IEnumerator CheckChapter(){
             var before=PlayerPrefs.GetString(Key,"");
+            Check(grade.schoolFilm&&grade.filterShader&&grade.filterShader.isSupported,"first chapter film");
+            Check(stage.Decorated==53&&stage.VerifyDeskAssets(),"nine room desk assets");
+            Check(Shader.GetGlobalTexture("_SchoolSeats")&&Shader.GetGlobalFloat("_SchoolSeatsReady")==1,"per-room occlusion");
+            foreach(float aspect in new[]{9f/16,4f/3,16f/9,21f/9}){
+                for(int k=0;k<=50;k++){
+                    var box=LocalMist.Bounds(1000*aspect,1000,Vector2.one*.5f,k/50f);
+                    Check(box.width<=340*aspect+.01f&&box.height<=350.01f&&box.width*box.height<=119001*aspect,"mist stays local");
+                }
+            }
             elapsed=3.24f;timer=3;yield return Snap("title");
             elapsed=5.4f;rising=0;roll=0;aperture=1;eye=1.59f;
             MapChapter();
-            Visit("P03");yield return Snap("diary");
+            Visit("P03");
+            Check(!roomMist&&grade.study<=.261f&&Weight==1,"direct hold");
+            yield return Snap("diary");
             Perform();Settle();Check(sim.flags.Contains("diary"),"journal leaf");
             yield return Snap("diary-back");
             Visit("P50");Perform();Check(!sim.flags.Contains("hung"),"empty string");
@@ -141,7 +152,7 @@ namespace Weijing.AfterClass
             ComparePhotos();for(int i=0;i<11;i++)CompareInput(.05f);
             Check(comparing&&pairT==1&&photoMate,"spread open");yield return Snap("pair");
             stackT=1;registerAt=.54f;yield return Snap("stack");
-            stackT=0;hintAge=5;yield return Snap("quiet");
+            stackT=0;yield return Snap("quiet");
             ComparePhotos();for(int i=0;i<11;i++)CompareInput(.05f);
             Check(!comparing&&!photoMate&&pivot.localScale==Vector3.one,"spread closed");
             Visit("P13",true);ComparePhotos();pairT=1;yield return Snap("reverse-order");
@@ -156,20 +167,28 @@ namespace Weijing.AfterClass
             foreach(Note note in data.notes){
                 Visit(note.id);
                 Check(pivot||face,note.id);
+                Check(!roomMist&&grade.study<=.261f&&Weight==1,"object without menu "+note.id);
+                if(reading.portable)Check(stage.Item(reading,true)==null,"single copy "+note.id);
                 if(CanUse){Perform();Settle();}
                 if(Turnable){FlipPaper();Settle();Check(ShowingReverse,note.id+" back");}
                 count++;if(count%3==0)yield return null;
             }
             Unbind();reading=null;
             Change(ScreenMode.Book);timer=1;
+            Check(!roomMist,"back to notes without veil");
             Check(entries.Count==60,"handbook");
             TurnLeaf(3);timer=2;Check(leafIndex==3,"last spread");
             yield return Snap("journal");
             SwitchPocket();Check(entries.All(n=>sim.Carried(n)),"bag");
-            Change(ScreenMode.Pause);timer=2;yield return Snap("pause");
+            Change(ScreenMode.Walk);Change(ScreenMode.Pause);
+            Check(roomMist,"pause from gameplay");
+            timer=.26f;yield return Snap("pause-local");
+            timer=2;yield return Snap("pause");
             sim.p=new Walker{f=4,x=7.8f,y=.29f,yaw=-1.59f,pitch=-.13f};
             mode=ScreenMode.Walk;Sync();Check(aim==sim.exit,"roof");
-            StartCrossing();timer=1.3f;Sync();Check(mode==ScreenMode.Crossing,"crossing");
+            StartCrossing();timer=1.3f;fogFade=Ease((timer-.69f)/1.24f);
+            Sync();Check(mode==ScreenMode.Crossing,"crossing");
+            yield return Snap("door-local");
             var json=JsonUtility.ToJson(BookmarkNow(true));
             previous=JsonUtility.FromJson<Bookmark>(json);
             read.Clear();sim.flags.Clear();Restore();
