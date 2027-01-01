@@ -1,4 +1,4 @@
-# 工程入口与第二章结构
+# 工程入口与章节结构
 
 [首页](../README.md) · [还原工程](../Tools/) · [操作与玩法](Systems/) · [回归记录](Testing/)
 
@@ -11,7 +11,17 @@
 3. [ExamHall](../Assets/Chapter/Exam/ExamHall.cs) 管理输入、移动、暂停、运行状态与保存。返回标题时恢复雾、环境光、天空盒和抗锯齿设置。
 4. [Remnants](../Assets/Chapter/Exam/Remnants.cs) 处理三份失物和异常者相遇。流程到第三章开场为止。
 
-## 改动入口
+## 第一章
+
+| 需求 | 入口 | 关键约束 |
+|---|---|---|
+| 桌椅与物件 | [ChapterWorld](../Assets/Chapter/ChapterWorld.cs) · [ChapterDesk](../Assets/Chapter/ChapterDesk.cs) | 先装入文具网格，再按教室合并。位置以原布局槽位和桌面局部毫米数记录。每间教室使用一格接触阴影图，离地桌椅不写入。 |
+| 标题和手记 | [ChapterTitle](../Assets/Chapter/ChapterTitle.cs) · [ChapterPages](../Assets/Chapter/ChapterPages.cs) | 两栏手记每页 16 条。点击条目时记录实际屏幕位置。 |
+| 拿取与对照 | [Study](../Assets/Chapter/Study.cs) · [LeafView](../Assets/Chapter/LeafView.cs) · [相片](../Assets/Chapter/ChapterPhotographs.cs) | 主相机保持投影，单独渲染手中物件。主场景隐藏被拿起的可携带原件。 |
+| 两章团雾 | [LocalMist](../Assets/Chapter/LocalMist.cs) · [WaveUI](../Assets/Chapter/Exam/WaveUI.cs) | 各章初始化一张带羽化边缘的遮罩。仅菜单与过门使用晕开效果。 |
+| 光色 | [RoomGrade](../Assets/Room307/Scripts/RoomGrade.cs) · [Finish](../Assets/Room307/Shaders/Finish.shader) | 第一章相机启用独立色调曲线。复用降采样与分离模糊通道，手持物与文字随后合成。 |
+
+## 第二章
 
 第二章脚本以 [Exam 目录](../Assets/Chapter/Exam/) 为主。多个文件共同实现 `ExamHall` 和 `SchoolChapter` 两个分部类。
 

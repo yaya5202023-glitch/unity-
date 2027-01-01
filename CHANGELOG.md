@@ -2,6 +2,15 @@
 
 所有重要工程变更按时间倒序记录。每条记录关联 Git commit，并注明影响范围与验证情况。
 
+## v0.9.2 · 九月的课桌
+
+2027-01-02　源码 [a4bee13](https://github.com/yaya5202023-glitch/unity-/commit/a4bee13d6dc85e526d202bdec39eedfc2783676a) · [30 项工程变化](Tools/patch-0.9.2.sha256) · [模型试渲](Screenshots/v0.9.2/first-period.jpg) · [验证记录](Docs/Testing/)
+
+- **桌面**　九间教室新增 53 处布置。蓝笔的金属夹、漆面和两排牙印对应二楼与三楼的同一条线索。按每间教室实际桌椅的位置生成接触阴影。
+- **界面**　调整标题、手记、书包、暂停与重开确认。开菜单和过门的雾团限制在画面局部，移除背景推近和天台白闪。第一章拿起物件、第二章拾读夹页均直接过渡。
+- **光色**　第一章增加高光压缩、窗边柔光、细微颗粒、纸张纤维与玻璃明暗变化。保留楼层之间的光色递进。
+- **验证**　完成两种工程 ZIP 的离线还原、网格和资源检查。Unity 实机回归待完成。旧版见 [v0.9.1 快照](https://github.com/yaya5202023-glitch/unity-/tree/7189ff000322d4ea887e64a4ee1bf5f30e3a2e73)。
+
 ## v0.9.1 · 手记里的门牌
 
 2027-01-02　源码 [ce05b02](https://github.com/yaya5202023-glitch/unity-/commit/ce05b02b5e74a4f5928225e495bb1f4575592d8f) · [12 项更新](Tools/patch-0.9.1.sha256) · [验证记录](Docs/Testing/)
