@@ -1,0 +1,142 @@
+Exam QA 2560 x 1440
+OK start at 2701
+OK surface and lettering shaders
+OK 15 Foley clips, two floor materials, two room tails
+OK teaching sequence
+OK two distinct disguises
+OK platform footprint on both sides
+OK first chapter bag mapping
+OK FBX parts loaded
+OK all fittings in own bay 考场 0 / 12 m
+OK all fittings in own bay 考场 1 / 12 m
+OK all fittings in own bay 考场 2 / 12 m
+OK all fittings in own bay 考场 3 / 12 m
+OK all fittings in own bay 考场 4 / 12 m
+OK all fittings in own bay 考场 5 / 12 m
+OK all fittings in own bay 考场 6 / 12 m
+OK all fittings in own bay 考场 7 / 12 m
+OK only nearby chalkboards cast light
+OK no global ambient or reflection probe light
+OK night paint and bay circuit
+OK no inventory pickup / speech flash
+OK smooth glove surface
+OK smooth glove surface
+OK smooth glove surface
+OK smooth glove surface
+OK smooth glove surface
+OK night materials
+OK storm glass and wet stone
+OK window blocks passage
+OK sealed back door blocks passage
+OK front entrance stays accessible
+OK rifle pickup present
+OK pickup leaves desk in place
+OK idle muzzle lowered and clear of centre
+OK sprint lowers weapon
+OK wall tuck
+OK asymmetric first classroom sides
+OK visible rendered frame on both player cameras
+OK luminous pulse
+OK stable lights suppress lightning
+OK Xing V5.4 and both original sleeves
+OK sight aligns with camera
+OK ADS sight line, critical hit, cartridge, recoil
+OK no ammunition created before magazine seats
+OK magazine conservation
+OK weapon switch
+OK pump cycle and spent shell
+OK per-shell reload
+OK wall stops ray and leaves a mark
+OK clock 0
+OK clock 1
+OK clock 2
+OK clocks slow enemies without ending the chapter
+OK sparse supplies
+OK supply cache
+OK single use soda
+OK room 2702 ambush
+OK book rises before first attack
+OK front wall limits book rush
+OK interrupted charge returns without snapping
+OK clock stops a rushing book
+OK aim hits the paper, not air
+OK pick up the answer card at a distance
+OK direct gaze cancels telegraph
+OK no dart while observed
+OK sheet fires after looking away
+OK pool reuse does not repeat a reveal
+OK note 0
+OK reading the first note costs three
+OK ready to return shows gold mist
+OK return 0
+OK white spirit 0
+OK physical keepsake and writing 0
+OK duplicate return ignored
+OK note 2
+OK return 2
+OK white spirit 2
+OK physical keepsake and writing 2
+OK note 4
+OK return 4
+OK white spirit 4
+OK physical keepsake and writing 4
+OK three unique returns; no forced camera encounter
+OK single distant visitor in the world
+OK distant visitor leaves controls active
+OK nearby visitor starts one transition
+OK chapter III opening
+OK unbroken 80 metre centreline
+OK stream past two precision shifts
+OK backtrack without resetting state
+OK return survives recycled room 0
+OK return survives recycled room 2
+OK return survives recycled room 4
+OK review wraps, costs nothing, and preserves clues
+OK rescued NPC room keys in temporary save
+OK save round trip
+OK stability
+OK knockout
+OK retry
+OK waveform assets and rain foley
+OK sustained fire at 30 fps
+OK semi-auto latch at 30 fps
+OK low reserve, no duplicates at 30 fps
+OK interrupt per-shell load at 30 fps
+OK sustained fire at 60 fps
+OK semi-auto latch at 60 fps
+OK low reserve, no duplicates at 60 fps
+OK interrupt per-shell load at 60 fps
+OK sustained fire at 90 fps
+OK semi-auto latch at 90 fps
+OK low reserve, no duplicates at 90 fps
+OK interrupt per-shell load at 90 fps
+OK sustained fire at 120 fps
+OK semi-auto latch at 120 fps
+OK low reserve, no duplicates at 120 fps
+OK interrupt per-shell load at 120 fps
+OK sustained fire at 144 fps
+OK semi-auto latch at 144 fps
+OK low reserve, no duplicates at 144 fps
+OK interrupt per-shell load at 144 fps
+OK sustained fire at 165 fps
+OK semi-auto latch at 165 fps
+OK low reserve, no duplicates at 165 fps
+OK interrupt per-shell load at 165 fps
+OK peer starts once
+OK no repeat charge for the same voice
+OK optional memory is not a main objective
+OK blue witness still needs an object
+OK no repeat charge for a hint
+OK false room number
+OK believing a forgery costs 32
+OK revealing keeps both enemies and does not charge twice
+OK revealed enemy persists across pool reuse
+OK dispelled forgery does not remove normal occupant
+OK pink visitor reachable
+OK first visit clue only
+OK visitor save round trip
+OK repeat visit optional blank seat tag
+OK no duplicate pink item after collection
+OK seat tag stays collected on reload
+OK untouched bookmarks
+PASS / 2560 x 1440 / 76 segments / 912m

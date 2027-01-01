@@ -1,0 +1,4000 @@
+{
+  "asset": "Room307",
+  "version": "1.0",
+  "space": "Blender meters, +Z up, +Y toward the board. Coordinates local to parent if present. world is in map space. GLB (x,y,z) = (x,z,-y) from Blender. Positive yaw in degrees about up.",
+  "room": [
+    8.4,
+    10.8,
+    3.68
+  ],
+  "capsule": {
+    "radius": 0.26,
+    "height": 1.78,
+    "eye": 1.59
+  },
+  "actions": [
+    {
+      "id": "Use_Rear",
+      "position": [
+        0.932,
+        -0.08,
+        1.043
+      ],
+      "action": "hinge",
+      "label": "后门",
+      "range": 1.8,
+      "parent": "Door_Rear",
+      "yaw_deg": 0.0,
+      "angle_deg": 91,
+      "world": [
+        4.205,
+        -4.518,
+        1.043
+      ],
+      "world_yaw": -90.0
+    },
+    {
+      "id": "Exit_Rear",
+      "position": [
+        4.78,
+        -4.12,
+        0.035
+      ],
+      "action": "portal",
+      "label": "后门走廊",
+      "range": 0.5,
+      "parent": "",
+      "yaw_deg": 0.0,
+      "world": [
+        4.78,
+        -4.12,
+        0.035
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Use_Front",
+      "position": [
+        0.932,
+        -0.08,
+        1.043
+      ],
+      "action": "hinge",
+      "label": "前门",
+      "range": 1.8,
+      "parent": "Door_Front",
+      "yaw_deg": 0.0,
+      "angle_deg": 91,
+      "world": [
+        4.205,
+        3.722,
+        1.043
+      ],
+      "world_yaw": -90.0
+    },
+    {
+      "id": "Exit_Front",
+      "position": [
+        4.78,
+        4.12,
+        0.035
+      ],
+      "action": "portal",
+      "label": "前门走廊",
+      "range": 0.5,
+      "parent": "",
+      "yaw_deg": 0.0,
+      "world": [
+        4.78,
+        4.12,
+        0.035
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Sit_A1",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "A1 座位",
+      "range": 1.25,
+      "parent": "Chair_A1",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_A1",
+      "world": [
+        -2.70477,
+        1.66173,
+        0.446
+      ],
+      "world_yaw": -4.26939
+    },
+    {
+      "id": "Sit_B1",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "B1 座位",
+      "range": 1.25,
+      "parent": "Chair_B1",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_B1",
+      "world": [
+        -1.97717,
+        1.65329,
+        0.446
+      ],
+      "world_yaw": -1.64341
+    },
+    {
+      "id": "Sit_C1",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "C1 座位",
+      "range": 1.25,
+      "parent": "Chair_C1",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_C1",
+      "world": [
+        -0.32817,
+        1.7116,
+        0.446
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Sit_D1",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "D1 座位",
+      "range": 1.25,
+      "parent": "Chair_D1",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_D1",
+      "world": [
+        0.35522,
+        1.62517,
+        0.446
+      ],
+      "world_yaw": 1.27378
+    },
+    {
+      "id": "Sit_E1",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "E1 座位",
+      "range": 1.25,
+      "parent": "Chair_E1",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_E1",
+      "world": [
+        2.0028,
+        1.67434,
+        0.446
+      ],
+      "world_yaw": -0.3052
+    },
+    {
+      "id": "Sit_F1",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "F1 座位",
+      "range": 1.25,
+      "parent": "Chair_F1",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_F1",
+      "world": [
+        2.68657,
+        1.63871,
+        0.446
+      ],
+      "world_yaw": 1.36109
+    },
+    {
+      "id": "Sit_A2",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "A2 座位",
+      "range": 1.25,
+      "parent": "Chair_A2",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_A2",
+      "world": [
+        -2.70791,
+        0.57385,
+        0.446
+      ],
+      "world_yaw": -4.90521
+    },
+    {
+      "id": "Sit_B2",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "B2 座位",
+      "range": 1.25,
+      "parent": "Chair_B2",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_B2",
+      "world": [
+        -2.01729,
+        0.55745,
+        0.446
+      ],
+      "world_yaw": -1.80805
+    },
+    {
+      "id": "Sit_C2",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "C2 座位",
+      "range": 1.25,
+      "parent": "Chair_C2",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_C2",
+      "world": [
+        -0.36229,
+        0.5825,
+        0.446
+      ],
+      "world_yaw": -1.85399
+    },
+    {
+      "id": "Sit_D2",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "D2 座位",
+      "range": 1.25,
+      "parent": "Chair_D2",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_D2",
+      "world": [
+        0.32322,
+        0.55978,
+        0.446
+      ],
+      "world_yaw": -2.20902
+    },
+    {
+      "id": "Sit_E2",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "E2 座位",
+      "range": 1.25,
+      "parent": "Chair_E2",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_E2",
+      "world": [
+        1.96052,
+        0.44314,
+        0.446
+      ],
+      "world_yaw": 12.49048
+    },
+    {
+      "id": "Sit_F2",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "F2 座位",
+      "range": 1.25,
+      "parent": "Chair_F2",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_F2",
+      "world": [
+        2.69536,
+        0.54453,
+        0.446
+      ],
+      "world_yaw": -4.20715
+    },
+    {
+      "id": "Sit_A3",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "A3 座位",
+      "range": 1.25,
+      "parent": "Chair_A3",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_A3",
+      "world": [
+        -2.67324,
+        -0.4539,
+        0.446
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Sit_B3",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "B3 座位",
+      "range": 1.25,
+      "parent": "Chair_B3",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_B3",
+      "world": [
+        -1.9597,
+        -0.49094,
+        0.446
+      ],
+      "world_yaw": 4.80211
+    },
+    {
+      "id": "Sit_C3",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "C3 座位",
+      "range": 1.25,
+      "parent": "Chair_C3",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_C3",
+      "world": [
+        -0.36629,
+        -0.54728,
+        0.446
+      ],
+      "world_yaw": 2.81602
+    },
+    {
+      "id": "Sit_D3",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "D3 座位",
+      "range": 1.25,
+      "parent": "Chair_D3",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_D3",
+      "world": [
+        0.36339,
+        -0.56576,
+        0.446
+      ],
+      "world_yaw": 4.1002
+    },
+    {
+      "id": "Sit_E3",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "E3 座位",
+      "range": 1.25,
+      "parent": "Chair_E3",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_E3",
+      "world": [
+        2.0046,
+        -0.45258,
+        0.446
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Sit_F3",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "F3 座位",
+      "range": 1.25,
+      "parent": "Chair_F3",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_F3",
+      "world": [
+        2.71223,
+        -0.58121,
+        0.446
+      ],
+      "world_yaw": 1.96316
+    },
+    {
+      "id": "Sit_A4",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "A4 座位",
+      "range": 1.25,
+      "parent": "Chair_A4",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_A4",
+      "world": [
+        -2.68008,
+        -1.65992,
+        0.446
+      ],
+      "world_yaw": -2.78502
+    },
+    {
+      "id": "Sit_B4",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "B4 座位",
+      "range": 1.25,
+      "parent": "Chair_B4",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_B4",
+      "world": [
+        -1.97503,
+        -1.70187,
+        0.446
+      ],
+      "world_yaw": 12.49048
+    },
+    {
+      "id": "Sit_C4",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "C4 座位",
+      "range": 1.25,
+      "parent": "Chair_C4",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_C4",
+      "world": [
+        -0.37058,
+        -1.56741,
+        0.446
+      ],
+      "world_yaw": 2.72878
+    },
+    {
+      "id": "Sit_D4",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "D4 座位",
+      "range": 1.25,
+      "parent": "Chair_D4",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_D4",
+      "world": [
+        0.35627,
+        -1.52851,
+        0.446
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Sit_E4",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "E4 座位",
+      "range": 1.25,
+      "parent": "Chair_E4",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_E4",
+      "world": [
+        1.97188,
+        -1.55811,
+        0.446
+      ],
+      "world_yaw": -1.12189
+    },
+    {
+      "id": "Sit_F4",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "F4 座位",
+      "range": 1.25,
+      "parent": "Chair_F4",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_F4",
+      "world": [
+        2.67677,
+        -1.64131,
+        0.446
+      ],
+      "world_yaw": 0.51638
+    },
+    {
+      "id": "Sit_A5",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "A5 座位",
+      "range": 1.25,
+      "parent": "Chair_A5",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_A5",
+      "world": [
+        -2.71896,
+        -2.73646,
+        0.446
+      ],
+      "world_yaw": -4.61865
+    },
+    {
+      "id": "Sit_B5",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "B5 座位",
+      "range": 1.25,
+      "parent": "Chair_B5",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_B5",
+      "world": [
+        -2.00431,
+        -2.64136,
+        0.446
+      ],
+      "world_yaw": 1.97599
+    },
+    {
+      "id": "Sit_C5",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "C5 座位",
+      "range": 1.25,
+      "parent": "Chair_C5",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_C5",
+      "world": [
+        -0.32879,
+        -2.77985,
+        0.446
+      ],
+      "world_yaw": 12.49048
+    },
+    {
+      "id": "Sit_D5",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "D5 座位",
+      "range": 1.25,
+      "parent": "Chair_D5",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_D5",
+      "world": [
+        0.36966,
+        -2.68365,
+        0.446
+      ],
+      "world_yaw": 2.24685
+    },
+    {
+      "id": "Sit_E5",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "E5 座位",
+      "range": 1.25,
+      "parent": "Chair_E5",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_E5",
+      "world": [
+        1.9681,
+        -2.67441,
+        0.446
+      ],
+      "world_yaw": 2.74511
+    },
+    {
+      "id": "Sit_F5",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "F5 座位",
+      "range": 1.25,
+      "parent": "Chair_F5",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_F5",
+      "world": [
+        2.66383,
+        -2.66074,
+        0.446
+      ],
+      "world_yaw": -1.16455
+    },
+    {
+      "id": "Sit_A6",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "A6 座位",
+      "range": 1.25,
+      "parent": "Chair_A6",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_A6",
+      "world": [
+        -2.68154,
+        -3.87646,
+        0.446
+      ],
+      "world_yaw": -12.49048
+    },
+    {
+      "id": "Sit_B6",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "B6 座位",
+      "range": 1.25,
+      "parent": "Chair_B6",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_B6",
+      "world": [
+        -1.97064,
+        -3.898,
+        0.446
+      ],
+      "world_yaw": -5.67228
+    },
+    {
+      "id": "Sit_C6",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "C6 座位",
+      "range": 1.25,
+      "parent": "Chair_C6",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_C6",
+      "world": [
+        -0.34901,
+        -3.80488,
+        0.446
+      ],
+      "world_yaw": -2.52361
+    },
+    {
+      "id": "Sit_D6",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "D6 座位",
+      "range": 1.25,
+      "parent": "Chair_D6",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_D6",
+      "world": [
+        0.33818,
+        -3.76958,
+        0.446
+      ],
+      "world_yaw": 4.27144
+    },
+    {
+      "id": "Sit_E6",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "E6 座位",
+      "range": 1.25,
+      "parent": "Chair_E6",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_E6",
+      "world": [
+        1.97586,
+        -3.82357,
+        0.446
+      ],
+      "world_yaw": 3.3383
+    },
+    {
+      "id": "Sit_F6",
+      "position": [
+        0,
+        0,
+        0.446
+      ],
+      "action": "seat",
+      "label": "F6 座位",
+      "range": 1.25,
+      "parent": "Chair_F6",
+      "yaw_deg": 0.0,
+      "eye": 1.164,
+      "desk": "Desk_F6",
+      "world": [
+        2.70723,
+        -3.86445,
+        0.446
+      ],
+      "world_yaw": 12.49048
+    },
+    {
+      "id": "Read_Board",
+      "position": [
+        0,
+        5.24,
+        1.734
+      ],
+      "action": "inspect",
+      "label": "黑板 · 单摆与简谐运动",
+      "range": 2.4,
+      "parent": "",
+      "yaw_deg": 0.0,
+      "world": [
+        0.0,
+        5.24,
+        1.734
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Read_Homework",
+      "position": [
+        2.19,
+        5.217,
+        1.68
+      ],
+      "action": "inspect",
+      "label": "课后作业",
+      "range": 2.1,
+      "parent": "",
+      "yaw_deg": 0.0,
+      "world": [
+        2.19,
+        5.217,
+        1.68
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Read_Timetable",
+      "position": [
+        3.4,
+        5.304,
+        1.78
+      ],
+      "action": "inspect",
+      "label": "课程表",
+      "range": 1.62,
+      "parent": "",
+      "yaw_deg": 0.0,
+      "world": [
+        3.4,
+        5.304,
+        1.78
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Use_Lectern",
+      "position": [
+        0,
+        -0.15,
+        0.878
+      ],
+      "action": "inspect",
+      "label": "讲台",
+      "range": 1.75,
+      "parent": "Lectern",
+      "yaw_deg": 0.0,
+      "world": [
+        0.13,
+        3.708,
+        0.878
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Use_Projector",
+      "position": [
+        0.43,
+        3.847,
+        0.878
+      ],
+      "action": "toggle",
+      "label": "投影仪控制",
+      "range": 1.65,
+      "parent": "",
+      "yaw_deg": 0.0,
+      "target": "Projector",
+      "world": [
+        0.43,
+        3.847,
+        0.878
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Use_Lamps_0",
+      "position": [
+        4.117,
+        3.215,
+        1.35
+      ],
+      "action": "toggle",
+      "label": "教室照明",
+      "range": 1.53,
+      "parent": "",
+      "yaw_deg": 0.0,
+      "target": "Diffuser",
+      "world": [
+        4.117,
+        3.215,
+        1.35
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Use_Lamps_1",
+      "position": [
+        4.117,
+        -3.215,
+        1.35
+      ],
+      "action": "toggle",
+      "label": "教室照明",
+      "range": 1.53,
+      "parent": "",
+      "yaw_deg": 0.0,
+      "target": "Diffuser",
+      "world": [
+        4.117,
+        -3.215,
+        1.35
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Pick_Crane",
+      "position": [
+        0,
+        0,
+        0.041
+      ],
+      "action": "pickup",
+      "label": "折好的纸鹤",
+      "range": 1.39,
+      "parent": "Folded_Crane",
+      "yaw_deg": 0.0,
+      "world": [
+        -2.166,
+        -3.236,
+        0.80175
+      ],
+      "world_yaw": -11.45916
+    },
+    {
+      "id": "Read_Notes",
+      "position": [
+        0.064,
+        -0.034,
+        0.779
+      ],
+      "action": "inspect",
+      "label": "单摆实验笔记",
+      "range": 1.51,
+      "parent": "Desk_B6",
+      "yaw_deg": 0.0,
+      "world": [
+        -1.924,
+        -3.354,
+        0.779
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Read_Bulletin",
+      "position": [
+        -0.335,
+        -5.196,
+        1.93
+      ],
+      "action": "inspect",
+      "label": "学习园地",
+      "range": 2.12,
+      "parent": "",
+      "yaw_deg": 180.0,
+      "world": [
+        -0.335,
+        -5.196,
+        1.93
+      ],
+      "world_yaw": -179.99999
+    },
+    {
+      "id": "Use_Shelves",
+      "position": [
+        -1.294,
+        -4.935,
+        0.81
+      ],
+      "action": "inspect",
+      "label": "图书角",
+      "range": 1.64,
+      "parent": "",
+      "yaw_deg": 180.0,
+      "world": [
+        -1.294,
+        -4.935,
+        0.81
+      ],
+      "world_yaw": -179.99999
+    },
+    {
+      "id": "Use_Locker_0",
+      "position": [
+        2.405,
+        -4.807,
+        1.051
+      ],
+      "action": "inspect",
+      "label": "储物柜 01",
+      "range": 1.47,
+      "parent": "",
+      "yaw_deg": 180.0,
+      "world": [
+        2.405,
+        -4.807,
+        1.051
+      ],
+      "world_yaw": -179.99999
+    },
+    {
+      "id": "Use_Locker_1",
+      "position": [
+        3.199,
+        -4.807,
+        1.051
+      ],
+      "action": "inspect",
+      "label": "储物柜 02",
+      "range": 1.47,
+      "parent": "",
+      "yaw_deg": 180.0,
+      "world": [
+        3.199,
+        -4.807,
+        1.051
+      ],
+      "world_yaw": -179.99999
+    },
+    {
+      "id": "Look_Garden",
+      "position": [
+        -3.92,
+        0.163,
+        1.486
+      ],
+      "action": "look",
+      "label": "窗外",
+      "range": 1.45,
+      "parent": "",
+      "yaw_deg": 90.0,
+      "world": [
+        -3.92,
+        0.163,
+        1.486
+      ],
+      "world_yaw": 90.0
+    },
+    {
+      "id": "Start",
+      "position": [
+        1.165,
+        -4.537,
+        0.018
+      ],
+      "action": "spawn",
+      "label": "后排出生点",
+      "range": 0.25,
+      "parent": "",
+      "yaw_deg": 0.0,
+      "world": [
+        1.165,
+        -4.537,
+        0.018
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Start_Corridor",
+      "position": [
+        5.506,
+        4.083,
+        0.018
+      ],
+      "action": "spawn",
+      "label": "走廊出生点",
+      "range": 0.25,
+      "parent": "",
+      "yaw_deg": 90.0,
+      "world": [
+        5.506,
+        4.083,
+        0.018
+      ],
+      "world_yaw": 90.0
+    }
+  ],
+  "boxes": [
+    {
+      "id": "Slab",
+      "center": [
+        0.075,
+        0,
+        -0.1
+      ],
+      "size": [
+        8.95,
+        11.23,
+        0.2
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        0.075,
+        0.0,
+        -0.1
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Ceiling",
+      "center": [
+        0,
+        0,
+        3.78
+      ],
+      "size": [
+        8.82,
+        11.25,
+        0.2
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        0.0,
+        0.0,
+        3.78
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Front",
+      "center": [
+        0,
+        5.505,
+        1.84
+      ],
+      "size": [
+        8.82,
+        0.21,
+        3.68
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        0.0,
+        5.505,
+        1.84
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Rear",
+      "center": [
+        0,
+        -5.505,
+        1.84
+      ],
+      "size": [
+        8.82,
+        0.21,
+        3.68
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        0.0,
+        -5.505,
+        1.84
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "West",
+      "center": [
+        -4.305,
+        0,
+        1.84
+      ],
+      "size": [
+        0.21,
+        10.8,
+        3.68
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        -4.305,
+        0.0,
+        1.84
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "East0",
+      "center": [
+        4.305,
+        -5.065,
+        1.84
+      ],
+      "size": [
+        0.21,
+        0.67,
+        3.68
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        4.305,
+        -5.065,
+        1.84
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "East1",
+      "center": [
+        4.305,
+        0.0,
+        1.84
+      ],
+      "size": [
+        0.21,
+        7.02,
+        3.68
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        4.305,
+        0.0,
+        1.84
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "East2",
+      "center": [
+        4.305,
+        5.065,
+        1.84
+      ],
+      "size": [
+        0.21,
+        0.67,
+        3.68
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        4.305,
+        5.065,
+        1.84
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Above_Rear",
+      "center": [
+        4.31,
+        -4.12,
+        3.0
+      ],
+      "size": [
+        0.225,
+        1.24,
+        1.4
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        4.31,
+        -4.12,
+        3.0
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Jamb_Rear-1",
+      "center": [
+        4.29,
+        -4.696,
+        1.16
+      ],
+      "size": [
+        0.25,
+        0.079,
+        2.32
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        4.29,
+        -4.696,
+        1.16
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Jamb_Rear1",
+      "center": [
+        4.29,
+        -3.544,
+        1.16
+      ],
+      "size": [
+        0.25,
+        0.079,
+        2.32
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        4.29,
+        -3.544,
+        1.16
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Door_Rear",
+      "center": [
+        0.5335,
+        0,
+        1.16
+      ],
+      "size": [
+        1.067,
+        0.07,
+        2.312
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Door_Rear",
+      "world": [
+        4.285,
+        -4.1195,
+        1.16
+      ],
+      "world_yaw": -90.0
+    },
+    {
+      "id": "Above_Front",
+      "center": [
+        4.31,
+        4.12,
+        3.0
+      ],
+      "size": [
+        0.225,
+        1.24,
+        1.4
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        4.31,
+        4.12,
+        3.0
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Jamb_Front-1",
+      "center": [
+        4.29,
+        3.544,
+        1.16
+      ],
+      "size": [
+        0.25,
+        0.079,
+        2.32
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        4.29,
+        3.544,
+        1.16
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Jamb_Front1",
+      "center": [
+        4.29,
+        4.696,
+        1.16
+      ],
+      "size": [
+        0.25,
+        0.079,
+        2.32
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        4.29,
+        4.696,
+        1.16
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Door_Front",
+      "center": [
+        0.5335,
+        0,
+        1.16
+      ],
+      "size": [
+        1.067,
+        0.07,
+        2.312
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Door_Front",
+      "world": [
+        4.285,
+        4.1205,
+        1.16
+      ],
+      "world_yaw": -90.0
+    },
+    {
+      "id": "End-5.51",
+      "center": [
+        5.45,
+        -5.51,
+        1.73
+      ],
+      "size": [
+        2.38,
+        0.19,
+        3.46
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        5.45,
+        -5.51,
+        1.73
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "End5.51",
+      "center": [
+        5.45,
+        5.51,
+        1.73
+      ],
+      "size": [
+        2.38,
+        0.19,
+        3.46
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        5.45,
+        5.51,
+        1.73
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "HallFloor",
+      "center": [
+        5.58,
+        0,
+        -0.08
+      ],
+      "size": [
+        2.32,
+        11.24,
+        0.16
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        5.58,
+        0.0,
+        -0.08
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Balustrade",
+      "center": [
+        6.599,
+        0,
+        1.75
+      ],
+      "size": [
+        0.37,
+        10.84,
+        3.5
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        6.599,
+        0.0,
+        1.75
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Desk_A1",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_A1",
+      "world": [
+        -2.69144,
+        2.0788,
+        0.38
+      ],
+      "world_yaw": 0.32209
+    },
+    {
+      "id": "Chair_A1",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_A1",
+      "world": [
+        -2.70618,
+        1.64278,
+        0.416
+      ],
+      "world_yaw": -4.26939
+    },
+    {
+      "id": "Desk_B1",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_B1",
+      "world": [
+        -1.99366,
+        2.07371,
+        0.38
+      ],
+      "world_yaw": -0.58975
+    },
+    {
+      "id": "Chair_B1",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_B1",
+      "world": [
+        -1.97772,
+        1.63429,
+        0.416
+      ],
+      "world_yaw": -1.64341
+    },
+    {
+      "id": "Desk_C1",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_C1",
+      "world": [
+        -0.3518,
+        2.0816,
+        0.38
+      ],
+      "world_yaw": -0.68457
+    },
+    {
+      "id": "Chair_C1",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_C1",
+      "world": [
+        -0.32817,
+        1.6926,
+        0.416
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Desk_D1",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_D1",
+      "world": [
+        0.35357,
+        2.07156,
+        0.38
+      ],
+      "world_yaw": -1.07707
+    },
+    {
+      "id": "Chair_D1",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_D1",
+      "world": [
+        0.35565,
+        1.60618,
+        0.416
+      ],
+      "world_yaw": 1.27378
+    },
+    {
+      "id": "Desk_E1",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_E1",
+      "world": [
+        1.99358,
+        2.08099,
+        0.38
+      ],
+      "world_yaw": -1.09677
+    },
+    {
+      "id": "Chair_E1",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_E1",
+      "world": [
+        2.0027,
+        1.65534,
+        0.416
+      ],
+      "world_yaw": -0.3052
+    },
+    {
+      "id": "Desk_F1",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_F1",
+      "world": [
+        2.6918,
+        2.07068,
+        0.38
+      ],
+      "world_yaw": -0.99692
+    },
+    {
+      "id": "Chair_F1",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_F1",
+      "world": [
+        2.68702,
+        1.61971,
+        0.416
+      ],
+      "world_yaw": 1.36109
+    },
+    {
+      "id": "Desk_A2",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_A2",
+      "world": [
+        -2.6939,
+        1.00213,
+        0.38
+      ],
+      "world_yaw": 0.79875
+    },
+    {
+      "id": "Chair_A2",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_A2",
+      "world": [
+        -2.70953,
+        0.55492,
+        0.416
+      ],
+      "world_yaw": -4.90521
+    },
+    {
+      "id": "Desk_B2",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_B2",
+      "world": [
+        -1.99162,
+        0.98828,
+        0.38
+      ],
+      "world_yaw": -0.14582
+    },
+    {
+      "id": "Chair_B2",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_B2",
+      "world": [
+        -2.01789,
+        0.53846,
+        0.416
+      ],
+      "world_yaw": -1.80805
+    },
+    {
+      "id": "Desk_C2",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_C2",
+      "world": [
+        -0.35723,
+        1.0092,
+        0.38
+      ],
+      "world_yaw": 0.3672
+    },
+    {
+      "id": "Chair_C2",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_C2",
+      "world": [
+        -0.36291,
+        0.56351,
+        0.416
+      ],
+      "world_yaw": -1.85399
+    },
+    {
+      "id": "Desk_D2",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_D2",
+      "world": [
+        0.34899,
+        1.00651,
+        0.38
+      ],
+      "world_yaw": -0.36988
+    },
+    {
+      "id": "Chair_D2",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_D2",
+      "world": [
+        0.32248,
+        0.5408,
+        0.416
+      ],
+      "world_yaw": -2.20902
+    },
+    {
+      "id": "Desk_E2",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_E2",
+      "world": [
+        1.9858,
+        0.99214,
+        0.38
+      ],
+      "world_yaw": 0.83829
+    },
+    {
+      "id": "Chair_E2",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_E2",
+      "world": [
+        1.96463,
+        0.42459,
+        0.416
+      ],
+      "world_yaw": 12.49048
+    },
+    {
+      "id": "Desk_F2",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_F2",
+      "world": [
+        2.69527,
+        0.99643,
+        0.38
+      ],
+      "world_yaw": -0.7402
+    },
+    {
+      "id": "Chair_F2",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_F2",
+      "world": [
+        2.69397,
+        0.52558,
+        0.416
+      ],
+      "world_yaw": -4.20715
+    },
+    {
+      "id": "Desk_A3",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_A3",
+      "world": [
+        -2.694,
+        -0.0839,
+        0.38
+      ],
+      "world_yaw": -0.66672
+    },
+    {
+      "id": "Chair_A3",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_A3",
+      "world": [
+        -2.67324,
+        -0.4729,
+        0.416
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Desk_B3",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_B3",
+      "world": [
+        -1.98397,
+        -0.07506,
+        0.38
+      ],
+      "world_yaw": 0.0119
+    },
+    {
+      "id": "Chair_B3",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_B3",
+      "world": [
+        -1.95811,
+        -0.50987,
+        0.416
+      ],
+      "world_yaw": 4.80211
+    },
+    {
+      "id": "Desk_C3",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_C3",
+      "world": [
+        -0.34973,
+        -0.08054,
+        0.38
+      ],
+      "world_yaw": 0.35824
+    },
+    {
+      "id": "Chair_C3",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_C3",
+      "world": [
+        -0.36536,
+        -0.56625,
+        0.416
+      ],
+      "world_yaw": 2.81602
+    },
+    {
+      "id": "Desk_D3",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_D3",
+      "world": [
+        0.35567,
+        -0.06988,
+        0.38
+      ],
+      "world_yaw": 0.90815
+    },
+    {
+      "id": "Chair_D3",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_D3",
+      "world": [
+        0.36474,
+        -0.58472,
+        0.416
+      ],
+      "world_yaw": 4.1002
+    },
+    {
+      "id": "Desk_E3",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_E3",
+      "world": [
+        1.98864,
+        -0.08258,
+        0.38
+      ],
+      "world_yaw": 0.4565
+    },
+    {
+      "id": "Chair_E3",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_E3",
+      "world": [
+        2.0046,
+        -0.47158,
+        0.416
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Desk_F3",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_F3",
+      "world": [
+        2.69008,
+        -0.08375,
+        0.38
+      ],
+      "world_yaw": -1.1487
+    },
+    {
+      "id": "Chair_F3",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_F3",
+      "world": [
+        2.71288,
+        -0.6002,
+        0.416
+      ],
+      "world_yaw": 1.96316
+    },
+    {
+      "id": "Desk_A4",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_A4",
+      "world": [
+        -2.6919,
+        -1.15816,
+        0.38
+      ],
+      "world_yaw": 0.50647
+    },
+    {
+      "id": "Chair_A4",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_A4",
+      "world": [
+        -2.68101,
+        -1.67889,
+        0.416
+      ],
+      "world_yaw": -2.78502
+    },
+    {
+      "id": "Desk_B4",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_B4",
+      "world": [
+        -1.98724,
+        -1.15287,
+        0.38
+      ],
+      "world_yaw": -0.06588
+    },
+    {
+      "id": "Chair_B4",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_B4",
+      "world": [
+        -1.97092,
+        -1.72042,
+        0.416
+      ],
+      "world_yaw": 12.49048
+    },
+    {
+      "id": "Desk_C4",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_C4",
+      "world": [
+        -0.35144,
+        -1.16405,
+        0.38
+      ],
+      "world_yaw": -0.46813
+    },
+    {
+      "id": "Chair_C4",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_C4",
+      "world": [
+        -0.36967,
+        -1.58639,
+        0.416
+      ],
+      "world_yaw": 2.72878
+    },
+    {
+      "id": "Desk_D4",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_D4",
+      "world": [
+        0.34727,
+        -1.15851,
+        0.38
+      ],
+      "world_yaw": 0.80657
+    },
+    {
+      "id": "Chair_D4",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_D4",
+      "world": [
+        0.35627,
+        -1.54751,
+        0.416
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Desk_E4",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_E4",
+      "world": [
+        1.98625,
+        -1.15109,
+        0.38
+      ],
+      "world_yaw": 0.52363
+    },
+    {
+      "id": "Chair_E4",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_E4",
+      "world": [
+        1.97151,
+        -1.5771,
+        0.416
+      ],
+      "world_yaw": -1.12189
+    },
+    {
+      "id": "Desk_F4",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_F4",
+      "world": [
+        2.68858,
+        -1.17136,
+        0.38
+      ],
+      "world_yaw": 0.55941
+    },
+    {
+      "id": "Chair_F4",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_F4",
+      "world": [
+        2.67694,
+        -1.66031,
+        0.416
+      ],
+      "world_yaw": 0.51638
+    },
+    {
+      "id": "Desk_A5",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_A5",
+      "world": [
+        -2.69539,
+        -2.24093,
+        0.38
+      ],
+      "world_yaw": 0.05444
+    },
+    {
+      "id": "Chair_A5",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_A5",
+      "world": [
+        -2.72049,
+        -2.7554,
+        0.416
+      ],
+      "world_yaw": -4.61865
+    },
+    {
+      "id": "Desk_B5",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_B5",
+      "world": [
+        -1.99038,
+        -2.24266,
+        0.38
+      ],
+      "world_yaw": 0.48321
+    },
+    {
+      "id": "Chair_B5",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_B5",
+      "world": [
+        -2.00365,
+        -2.66035,
+        0.416
+      ],
+      "world_yaw": 1.97599
+    },
+    {
+      "id": "Desk_C5",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_C5",
+      "world": [
+        -0.34679,
+        -2.23085,
+        0.38
+      ],
+      "world_yaw": 0.82681
+    },
+    {
+      "id": "Chair_C5",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_C5",
+      "world": [
+        -0.32468,
+        -2.7984,
+        0.416
+      ],
+      "world_yaw": 12.49048
+    },
+    {
+      "id": "Desk_D5",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_D5",
+      "world": [
+        0.34959,
+        -2.23955,
+        0.38
+      ],
+      "world_yaw": -0.0564
+    },
+    {
+      "id": "Chair_D5",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_D5",
+      "world": [
+        0.37041,
+        -2.70263,
+        0.416
+      ],
+      "world_yaw": 2.24685
+    },
+    {
+      "id": "Desk_E5",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_E5",
+      "world": [
+        1.98275,
+        -2.25101,
+        0.38
+      ],
+      "world_yaw": -0.83854
+    },
+    {
+      "id": "Chair_E5",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_E5",
+      "world": [
+        1.96901,
+        -2.69339,
+        0.416
+      ],
+      "world_yaw": 2.74511
+    },
+    {
+      "id": "Desk_F5",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_F5",
+      "world": [
+        2.68931,
+        -2.24884,
+        0.38
+      ],
+      "world_yaw": -0.11202
+    },
+    {
+      "id": "Chair_F5",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_F5",
+      "world": [
+        2.66344,
+        -2.67974,
+        0.416
+      ],
+      "world_yaw": -1.16455
+    },
+    {
+      "id": "Desk_A6",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_A6",
+      "world": [
+        -2.69364,
+        -3.32746,
+        0.38
+      ],
+      "world_yaw": 1.15332
+    },
+    {
+      "id": "Chair_A6",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_A6",
+      "world": [
+        -2.68565,
+        -3.89501,
+        0.416
+      ],
+      "world_yaw": -12.49048
+    },
+    {
+      "id": "Desk_B6",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_B6",
+      "world": [
+        -1.988,
+        -3.32,
+        0.38
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Chair_B6",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_B6",
+      "world": [
+        -1.97251,
+        -3.91691,
+        0.416
+      ],
+      "world_yaw": -5.67228
+    },
+    {
+      "id": "Desk_C6",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_C6",
+      "world": [
+        -0.35192,
+        -3.30976,
+        0.38
+      ],
+      "world_yaw": 0.75881
+    },
+    {
+      "id": "Chair_C6",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_C6",
+      "world": [
+        -0.34985,
+        -3.82386,
+        0.416
+      ],
+      "world_yaw": -2.52361
+    },
+    {
+      "id": "Desk_D6",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_D6",
+      "world": [
+        0.35569,
+        -3.32913,
+        0.38
+      ],
+      "world_yaw": -1.03744
+    },
+    {
+      "id": "Chair_D6",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_D6",
+      "world": [
+        0.33959,
+        -3.78853,
+        0.416
+      ],
+      "world_yaw": 4.27144
+    },
+    {
+      "id": "Desk_E6",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_E6",
+      "world": [
+        1.98912,
+        -3.32254,
+        0.38
+      ],
+      "world_yaw": -0.49862
+    },
+    {
+      "id": "Chair_E6",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_E6",
+      "world": [
+        1.97696,
+        -3.84254,
+        0.416
+      ],
+      "world_yaw": 3.3383
+    },
+    {
+      "id": "Desk_F6",
+      "center": [
+        0,
+        0,
+        0.38
+      ],
+      "size": [
+        0.677,
+        0.473,
+        0.76
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Desk_F6",
+      "world": [
+        2.69665,
+        -3.31545,
+        0.38
+      ],
+      "world_yaw": -0.79623
+    },
+    {
+      "id": "Chair_F6",
+      "center": [
+        0,
+        -0.019,
+        0.416
+      ],
+      "size": [
+        0.428,
+        0.461,
+        0.834
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_F6",
+      "world": [
+        2.71134,
+        -3.883,
+        0.416
+      ],
+      "world_yaw": 12.49048
+    },
+    {
+      "id": "Board",
+      "center": [
+        0,
+        5.277,
+        1.77
+      ],
+      "size": [
+        5.65,
+        0.28,
+        1.596
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        0.0,
+        5.277,
+        1.77
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Lectern",
+      "center": [
+        0,
+        0,
+        0.422
+      ],
+      "size": [
+        1.76,
+        0.732,
+        0.844
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Lectern",
+      "world": [
+        0.13,
+        3.858,
+        0.422
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Bag_A3",
+      "center": [
+        0,
+        -0.329,
+        0.572
+      ],
+      "size": [
+        0.315,
+        0.199,
+        0.505
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_A3",
+      "world": [
+        -2.67324,
+        -0.7829,
+        0.572
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Bag_E3",
+      "center": [
+        0,
+        -0.329,
+        0.572
+      ],
+      "size": [
+        0.315,
+        0.199,
+        0.505
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_E3",
+      "world": [
+        2.0046,
+        -0.78158,
+        0.572
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Bag_D4",
+      "center": [
+        0,
+        -0.329,
+        0.572
+      ],
+      "size": [
+        0.315,
+        0.199,
+        0.505
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_D4",
+      "world": [
+        0.35627,
+        -1.85751,
+        0.572
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Bag_F6",
+      "center": [
+        0,
+        -0.329,
+        0.572
+      ],
+      "size": [
+        0.315,
+        0.199,
+        0.505
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_F6",
+      "world": [
+        2.77838,
+        -4.18567,
+        0.572
+      ],
+      "world_yaw": 12.49048
+    },
+    {
+      "id": "Bag_A6",
+      "center": [
+        0,
+        -0.329,
+        0.572
+      ],
+      "size": [
+        0.315,
+        0.199,
+        0.505
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_A6",
+      "world": [
+        -2.75269,
+        -4.19767,
+        0.572
+      ],
+      "world_yaw": -12.49048
+    },
+    {
+      "id": "Bag_C1",
+      "center": [
+        0,
+        -0.329,
+        0.572
+      ],
+      "size": [
+        0.315,
+        0.199,
+        0.505
+      ],
+      "yaw_deg": 0.0,
+      "parent": "Chair_C1",
+      "world": [
+        -0.32817,
+        1.3826,
+        0.572
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Shelves",
+      "center": [
+        -1.05,
+        -5.175,
+        0.452
+      ],
+      "size": [
+        5.61,
+        0.429,
+        0.91
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        -1.05,
+        -5.175,
+        0.452
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Locker_0",
+      "center": [
+        2.405,
+        -5.103,
+        0.967
+      ],
+      "size": [
+        0.791,
+        0.542,
+        1.936
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        2.405,
+        -5.103,
+        0.967
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Locker_1",
+      "center": [
+        3.199,
+        -5.103,
+        0.967
+      ],
+      "size": [
+        0.791,
+        0.542,
+        1.936
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        3.199,
+        -5.103,
+        0.967
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Sill_0",
+      "center": [
+        -4.077,
+        -3.44,
+        0.447
+      ],
+      "size": [
+        0.298,
+        3.189,
+        0.91
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        -4.077,
+        -3.44,
+        0.447
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Sill_1",
+      "center": [
+        -4.077,
+        0,
+        0.447
+      ],
+      "size": [
+        0.298,
+        3.189,
+        0.91
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        -4.077,
+        0.0,
+        0.447
+      ],
+      "world_yaw": 0.0
+    },
+    {
+      "id": "Sill_2",
+      "center": [
+        -4.077,
+        3.44,
+        0.447
+      ],
+      "size": [
+        0.298,
+        3.189,
+        0.91
+      ],
+      "yaw_deg": 0.0,
+      "parent": "",
+      "world": [
+        -4.077,
+        3.44,
+        0.447
+      ],
+      "world_yaw": 0.0
+    }
+  ],
+  "seats": [
+    {
+      "id": "A1",
+      "desk": "Desk_A1",
+      "chair": "Chair_A1",
+      "root": [
+        -2.69144,
+        2.0788,
+        0.0
+      ],
+      "yaw": 0.32208764841592274,
+      "chair_pos": [
+        -2.70477,
+        1.66173,
+        0.0
+      ],
+      "chair_yaw": -4.269387588335795
+    },
+    {
+      "id": "B1",
+      "desk": "Desk_B1",
+      "chair": "Chair_B1",
+      "root": [
+        -1.99366,
+        2.07371,
+        0.0
+      ],
+      "yaw": -0.58975079440552,
+      "chair_pos": [
+        -1.97717,
+        1.65329,
+        0.0
+      ],
+      "chair_yaw": -1.6434105137794424
+    },
+    {
+      "id": "C1",
+      "desk": "Desk_C1",
+      "chair": "Chair_C1",
+      "root": [
+        -0.3518,
+        2.0816,
+        0.0
+      ],
+      "yaw": -0.6845691027961817,
+      "chair_pos": [
+        -0.32817,
+        1.7116,
+        0.0
+      ],
+      "chair_yaw": 0.0
+    },
+    {
+      "id": "D1",
+      "desk": "Desk_D1",
+      "chair": "Chair_D1",
+      "root": [
+        0.35357,
+        2.07156,
+        0.0
+      ],
+      "yaw": -1.0770652117479607,
+      "chair_pos": [
+        0.35522,
+        1.62517,
+        0.0
+      ],
+      "chair_yaw": 1.273783494746716
+    },
+    {
+      "id": "E1",
+      "desk": "Desk_E1",
+      "chair": "Chair_E1",
+      "root": [
+        1.99358,
+        2.08099,
+        0.0
+      ],
+      "yaw": -1.0967718194789253,
+      "chair_pos": [
+        2.0028,
+        1.67434,
+        0.0
+      ],
+      "chair_yaw": -0.3051968032210894
+    },
+    {
+      "id": "F1",
+      "desk": "Desk_F1",
+      "chair": "Chair_F1",
+      "root": [
+        2.6918,
+        2.07068,
+        0.0
+      ],
+      "yaw": -0.9969231575656626,
+      "chair_pos": [
+        2.68657,
+        1.63871,
+        0.0
+      ],
+      "chair_yaw": 1.3610916137956428
+    },
+    {
+      "id": "A2",
+      "desk": "Desk_A2",
+      "chair": "Chair_A2",
+      "root": [
+        -2.6939,
+        1.00213,
+        0.0
+      ],
+      "yaw": 0.7987492831356775,
+      "chair_pos": [
+        -2.70791,
+        0.57385,
+        0.0
+      ],
+      "chair_yaw": -4.905210312236236
+    },
+    {
+      "id": "B2",
+      "desk": "Desk_B2",
+      "chair": "Chair_B2",
+      "root": [
+        -1.99162,
+        0.98828,
+        0.0
+      ],
+      "yaw": -0.1458185685315694,
+      "chair_pos": [
+        -2.01729,
+        0.55745,
+        0.0
+      ],
+      "chair_yaw": -1.8080501033634062
+    },
+    {
+      "id": "C2",
+      "desk": "Desk_C2",
+      "chair": "Chair_C2",
+      "root": [
+        -0.35723,
+        1.0092,
+        0.0
+      ],
+      "yaw": 0.36720295535598746,
+      "chair_pos": [
+        -0.36229,
+        0.5825,
+        0.0
+      ],
+      "chair_yaw": -1.8539941412816696
+    },
+    {
+      "id": "D2",
+      "desk": "Desk_D2",
+      "chair": "Chair_D2",
+      "root": [
+        0.34899,
+        1.00651,
+        0.0
+      ],
+      "yaw": -0.369877387650318,
+      "chair_pos": [
+        0.32322,
+        0.55978,
+        0.0
+      ],
+      "chair_yaw": -2.209023792721587
+    },
+    {
+      "id": "E2",
+      "desk": "Desk_E2",
+      "chair": "Chair_E2",
+      "root": [
+        1.9858,
+        0.99214,
+        0.0
+      ],
+      "yaw": 0.8382854810874028,
+      "chair_pos": [
+        1.96052,
+        0.44314,
+        0.0
+      ],
+      "chair_yaw": 12.490479933851946
+    },
+    {
+      "id": "F2",
+      "desk": "Desk_F2",
+      "chair": "Chair_F2",
+      "root": [
+        2.69527,
+        0.99643,
+        0.0
+      ],
+      "yaw": -0.7401990434779768,
+      "chair_pos": [
+        2.69536,
+        0.54453,
+        0.0
+      ],
+      "chair_yaw": -4.207152841382465
+    },
+    {
+      "id": "A3",
+      "desk": "Desk_A3",
+      "chair": "Chair_A3",
+      "root": [
+        -2.694,
+        -0.0839,
+        0.0
+      ],
+      "yaw": -0.666716614948127,
+      "chair_pos": [
+        -2.67324,
+        -0.4539,
+        0.0
+      ],
+      "chair_yaw": 0.0
+    },
+    {
+      "id": "B3",
+      "desk": "Desk_B3",
+      "chair": "Chair_B3",
+      "root": [
+        -1.98397,
+        -0.07506,
+        0.0
+      ],
+      "yaw": 0.011902707275069115,
+      "chair_pos": [
+        -1.9597,
+        -0.49094,
+        0.0
+      ],
+      "chair_yaw": 4.802105092091342
+    },
+    {
+      "id": "C3",
+      "desk": "Desk_C3",
+      "chair": "Chair_C3",
+      "root": [
+        -0.34973,
+        -0.08054,
+        0.0
+      ],
+      "yaw": 0.35823868845226686,
+      "chair_pos": [
+        -0.36629,
+        -0.54728,
+        0.0
+      ],
+      "chair_yaw": 2.8160246404987848
+    },
+    {
+      "id": "D3",
+      "desk": "Desk_D3",
+      "chair": "Chair_D3",
+      "root": [
+        0.35567,
+        -0.06988,
+        0.0
+      ],
+      "yaw": 0.9081483637640508,
+      "chair_pos": [
+        0.36339,
+        -0.56576,
+        0.0
+      ],
+      "chair_yaw": 4.1001983368488455
+    },
+    {
+      "id": "E3",
+      "desk": "Desk_E3",
+      "chair": "Chair_E3",
+      "root": [
+        1.98864,
+        -0.08258,
+        0.0
+      ],
+      "yaw": 0.45650025768934377,
+      "chair_pos": [
+        2.0046,
+        -0.45258,
+        0.0
+      ],
+      "chair_yaw": 0.0
+    },
+    {
+      "id": "F3",
+      "desk": "Desk_F3",
+      "chair": "Chair_F3",
+      "root": [
+        2.69008,
+        -0.08375,
+        0.0
+      ],
+      "yaw": -1.1486955954854559,
+      "chair_pos": [
+        2.71223,
+        -0.58121,
+        0.0
+      ],
+      "chair_yaw": 1.9631606278557117
+    },
+    {
+      "id": "A4",
+      "desk": "Desk_A4",
+      "chair": "Chair_A4",
+      "root": [
+        -2.6919,
+        -1.15816,
+        0.0
+      ],
+      "yaw": 0.5064724436343361,
+      "chair_pos": [
+        -2.68008,
+        -1.65992,
+        0.0
+      ],
+      "chair_yaw": -2.785021433219529
+    },
+    {
+      "id": "B4",
+      "desk": "Desk_B4",
+      "chair": "Chair_B4",
+      "root": [
+        -1.98724,
+        -1.15287,
+        0.0
+      ],
+      "yaw": -0.06587962131857499,
+      "chair_pos": [
+        -1.97503,
+        -1.70187,
+        0.0
+      ],
+      "chair_yaw": 12.490479933851946
+    },
+    {
+      "id": "C4",
+      "desk": "Desk_C4",
+      "chair": "Chair_C4",
+      "root": [
+        -0.35144,
+        -1.16405,
+        0.0
+      ],
+      "yaw": -0.46813407667356693,
+      "chair_pos": [
+        -0.37058,
+        -1.56741,
+        0.0
+      ],
+      "chair_yaw": 2.728784758797878
+    },
+    {
+      "id": "D4",
+      "desk": "Desk_D4",
+      "chair": "Chair_D4",
+      "root": [
+        0.34727,
+        -1.15851,
+        0.0
+      ],
+      "yaw": 0.8065699336694343,
+      "chair_pos": [
+        0.35627,
+        -1.52851,
+        0.0
+      ],
+      "chair_yaw": 0.0
+    },
+    {
+      "id": "E4",
+      "desk": "Desk_E4",
+      "chair": "Chair_E4",
+      "root": [
+        1.98625,
+        -1.15109,
+        0.0
+      ],
+      "yaw": 0.5236269587851768,
+      "chair_pos": [
+        1.97188,
+        -1.55811,
+        0.0
+      ],
+      "chair_yaw": -1.1218913772800996
+    },
+    {
+      "id": "F4",
+      "desk": "Desk_F4",
+      "chair": "Chair_F4",
+      "root": [
+        2.68858,
+        -1.17136,
+        0.0
+      ],
+      "yaw": 0.5594051337627551,
+      "chair_pos": [
+        2.67677,
+        -1.64131,
+        0.0
+      ],
+      "chair_yaw": 0.5163842030935002
+    },
+    {
+      "id": "A5",
+      "desk": "Desk_A5",
+      "chair": "Chair_A5",
+      "root": [
+        -2.69539,
+        -2.24093,
+        0.0
+      ],
+      "yaw": 0.054437383248298776,
+      "chair_pos": [
+        -2.71896,
+        -2.73646,
+        0.0
+      ],
+      "chair_yaw": -4.618652277239005
+    },
+    {
+      "id": "B5",
+      "desk": "Desk_B5",
+      "chair": "Chair_B5",
+      "root": [
+        -1.99038,
+        -2.24266,
+        0.0
+      ],
+      "yaw": 0.4832069416338006,
+      "chair_pos": [
+        -2.00431,
+        -2.64136,
+        0.0
+      ],
+      "chair_yaw": 1.9759876694136176
+    },
+    {
+      "id": "C5",
+      "desk": "Desk_C5",
+      "chair": "Chair_C5",
+      "root": [
+        -0.34679,
+        -2.23085,
+        0.0
+      ],
+      "yaw": 0.8268140131791613,
+      "chair_pos": [
+        -0.32879,
+        -2.77985,
+        0.0
+      ],
+      "chair_yaw": 12.490479933851946
+    },
+    {
+      "id": "D5",
+      "desk": "Desk_D5",
+      "chair": "Chair_D5",
+      "root": [
+        0.34959,
+        -2.23955,
+        0.0
+      ],
+      "yaw": -0.05639838081556287,
+      "chair_pos": [
+        0.36966,
+        -2.68365,
+        0.0
+      ],
+      "chair_yaw": 2.2468477644571023
+    },
+    {
+      "id": "E5",
+      "desk": "Desk_E5",
+      "chair": "Chair_E5",
+      "root": [
+        1.98275,
+        -2.25101,
+        0.0
+      ],
+      "yaw": -0.8385436227070422,
+      "chair_pos": [
+        1.9681,
+        -2.67441,
+        0.0
+      ],
+      "chair_yaw": 2.7451104809179845
+    },
+    {
+      "id": "F5",
+      "desk": "Desk_F5",
+      "chair": "Chair_F5",
+      "root": [
+        2.68931,
+        -2.24884,
+        0.0
+      ],
+      "yaw": -0.11201616860297317,
+      "chair_pos": [
+        2.66383,
+        -2.66074,
+        0.0
+      ],
+      "chair_yaw": -1.1645451018990667
+    },
+    {
+      "id": "A6",
+      "desk": "Desk_A6",
+      "chair": "Chair_A6",
+      "root": [
+        -2.69364,
+        -3.32746,
+        0.0
+      ],
+      "yaw": 1.1533200199120122,
+      "chair_pos": [
+        -2.68154,
+        -3.87646,
+        0.0
+      ],
+      "chair_yaw": -12.490479933851946
+    },
+    {
+      "id": "B6",
+      "desk": "Desk_B6",
+      "chair": "Chair_B6",
+      "root": [
+        -1.988,
+        -3.32,
+        0.0
+      ],
+      "yaw": 0.0,
+      "chair_pos": [
+        -1.97064,
+        -3.898,
+        0.0
+      ],
+      "chair_yaw": -5.672282171795151
+    },
+    {
+      "id": "C6",
+      "desk": "Desk_C6",
+      "chair": "Chair_C6",
+      "root": [
+        -0.35192,
+        -3.30976,
+        0.0
+      ],
+      "yaw": 0.7588055788961977,
+      "chair_pos": [
+        -0.34901,
+        -3.80488,
+        0.0
+      ],
+      "chair_yaw": -2.5236126131443064
+    },
+    {
+      "id": "D6",
+      "desk": "Desk_D6",
+      "chair": "Chair_D6",
+      "root": [
+        0.35569,
+        -3.32913,
+        0.0
+      ],
+      "yaw": -1.0374363633386647,
+      "chair_pos": [
+        0.33818,
+        -3.76958,
+        0.0
+      ],
+      "chair_yaw": 4.271444321315919
+    },
+    {
+      "id": "E6",
+      "desk": "Desk_E6",
+      "chair": "Chair_E6",
+      "root": [
+        1.98912,
+        -3.32254,
+        0.0
+      ],
+      "yaw": -0.4986190199107544,
+      "chair_pos": [
+        1.97586,
+        -3.82357,
+        0.0
+      ],
+      "chair_yaw": 3.3382953842000327
+    },
+    {
+      "id": "F6",
+      "desk": "Desk_F6",
+      "chair": "Chair_F6",
+      "root": [
+        2.69665,
+        -3.31545,
+        0.0
+      ],
+      "yaw": -0.7962267599446853,
+      "chair_pos": [
+        2.70723,
+        -3.86445,
+        0.0
+      ],
+      "chair_yaw": 12.490479933851946
+    }
+  ]
+}

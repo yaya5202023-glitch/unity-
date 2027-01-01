@@ -1,0 +1,12 @@
+# Preserve Unity package bytes across native Windows and Unix checkouts.
+/Packages/** -text
+/ProjectSettings/** -text
+*.png binary
+*.jpg binary
+*.webp binary
+*.wav binary
+*.acmesh binary
+*.bytes binary
+*.md text eol=lf
+*.py text eol=lf
+/Assets/** -text

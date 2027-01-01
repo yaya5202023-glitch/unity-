@@ -1,0 +1,30 @@
+# 从工程包还原 v0.9.0
+
+[返回首页](../README.md) · [工程入口](../Docs/ARCHITECTURE.md) · [测试记录](../Docs/Testing/) · [素材来源](../Docs/Art/SOURCES.md)
+
+**先还原，再用 Unity 打开输出目录。** Git 保存可审阅的游戏代码、场景、设置和已确认来源的资源。完整工程还需要原包里的第一章资源、字体、部分环境录音和内嵌的编辑器插件。直接打开这个仓库会缺少资源。
+
+## 准备
+
+- 使用 Python 3.9 或更新版本，只用标准库。无需先安装 Unity。
+- 准备《放学以后》第二章 v0.8.0 或 v0.9.0 的 Unity 6 工程 ZIP，或其解压目录。目录根部应有 `Assets`、`Packages`、`ProjectSettings`。Win64 试玩包不含完整源资源。
+- 在仓库根目录执行命令。下面假设工程包在仓库上级目录。输出目录必须尚不存在，且位于仓库和输入工程之外。
+
+```powershell
+python Tools/restore_project.py "../放学以后_第二章_v0.8.0_Unity6工程.zip" "../AfterClass-090"
+python Tools/restore_project.py --verify "../AfterClass-090"
+```
+
+使用 v0.9.0 时将第一条命令里的版本号替换为 v0.9.0。脚本不联网，只读取清单列出的文件。它先在临时目录逐个核对 SHA-256，全部通过才生成目标目录。失败时请检查原工程包和当前检出的代码是否匹配，原包和开发中的工程不受影响。
+
+## 运行
+
+1. 在 Unity Hub 添加生成的 `AfterClass-090`，使用 **6000.7.1f1**。首次打开时 Unity 可能需要联网解析包依赖。
+2. 打开 [Room307.unity](../Assets/Room307/Scenes/Room307.unity)，按 Play。标题画面按主键盘 `2` 可直接进考场。也可以走第一章天台入口验证道具继承。
+3. 安装 Windows 构建模块后，可在编辑器运行 `After Class → Build Windows x64`。有关 Play 模式与独立版的自动检查，见[测试说明](../Docs/Testing/)。
+
+## 核对范围
+
+- [版本管理清单](versioned-0.9.0.txt)中的 289 个文件取自 Git，覆盖相对 v0.8.0 [新增的 11 项和修改的 21 项](../Docs/Testing/v0.9.0/changes.txt)。其余 1,616 项由已有工程包补齐。
+- [完整校验清单](project-0.9.0.sha256)覆盖 `Assets`、`Packages`、`ProjectSettings` 下的 1,905 个文件。`--verify` 仅核对清单内容。截图、测试记录和缓存不参与。
+- 这是针对 v0.9.0 快照的校验。第一次启动 Unity 前执行校验，避免自动导入改写设置或锁文件。开发时修改输出目录，保留原包以便回滚。
