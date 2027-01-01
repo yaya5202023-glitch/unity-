@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="《高校》/《放学以后》" width="100%"/>
+<img src="assets/banner-anime.svg" alt="《高校》/《放学以后》" width="100%"/>
 
-![Status](https://img.shields.io/badge/status-Active-brightgreen?style=flat-square)
-![Engine](https://img.shields.io/badge/engine-Unity-000000?style=flat-square&logo=unity&logoColor=white)
-![Genre](https://img.shields.io/badge/genre-箱庭探索%20%2F%20心理悬疑-7a4a6b?style=flat-square)
+![Status](https://img.shields.io/badge/status-Active-b39ddb?style=flat-square)
+![Engine](https://img.shields.io/badge/engine-Unity-9575cd?style=flat-square&logo=unity&logoColor=white)
+![Genre](https://img.shields.io/badge/genre-箱庭探索%20%2F%20心理悬疑-f48fb1?style=flat-square)
 
 </div>
 
-# 《高校》Unity 项目
+# 🌸 《高校》Unity 项目 ✨
 
 > 项目代号：After School / 高校  
 > 类型：第一人称箱庭探索、心理悬疑、校园叙事  
