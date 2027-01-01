@@ -1,46 +1,71 @@
-<div align="center">
+<p align="center">
+  <img src="Docs/Art/Images/after-school.webp" alt="放学以后 · After School / 高校，雨夜走廊里，一架纸飞机落在课桌上" width="100%">
+</p>
 
-<img src="assets/banner-anime.svg" alt="《高校》/《放学以后》" width="100%"/>
+<p align="center">
+  <a href="Docs/PROJECT_STATUS.md">进度</a>  ·  <a href="Docs/ARCHITECTURE.md">架构</a>  ·  <a href="#章节手记">章节手记</a>  ·  <a href="CHANGELOG.md">更新记录</a>
+</p>
 
-![Status](https://img.shields.io/badge/status-Active-b39ddb?style=flat-square)
-![Engine](https://img.shields.io/badge/engine-Unity-9575cd?style=flat-square&logo=unity&logoColor=white)
-![Genre](https://img.shields.io/badge/genre-箱庭探索%20%2F%20心理悬疑-f48fb1?style=flat-square)
+<p align="center">
+  <a href="Docs/Art/" title="场景、人物与界面规范"><img src="Docs/Art/Images/rain.webp" alt="场景美术" width="32%"></a>
+  <a href="Docs/Systems/" title="玩法系统与状态规则"><img src="Docs/Art/Images/bottle.webp" alt="系统设计" width="32%"></a>
+  <a href="Docs/Testing/" title="测试方法与待测项"><img src="Docs/Art/Images/exam.webp" alt="测试清单" width="32%"></a>
+</p>
 
-</div>
+**《放学以后》**（代号「高校」）是一款用 Unity 开发的第一人称校园悬疑游戏。
 
-# 🌸 《高校》Unity 项目 ✨
+你在一间教室里醒来，想不起自己是谁，却知道该去阳台。走到门口，脑子里只剩下一句话。
 
-> 项目代号：After School / 高校  
-> 类型：第一人称箱庭探索、心理悬疑、校园叙事  
-> 引擎：Unity（具体版本以实际工程为准）  
-> 状态：Active / 持续开发
+> 似乎忘了什么。
 
-## 📑 目录
+## 章节手记
 
-- [项目简介](#-项目简介)
-- [章节概览](#-章节概览)
-- [仓库结构](#-仓库结构)
-- [开发原则](#-开发原则)
-- [当前已知开发重点](#-当前已知开发重点)
-- [文档入口](#-文档入口)
-- [当前仓库状态](#-当前仓库状态)
+**01　遗忘的教室**  
+三层楼，九间教室。一楼还晒着开学那天的太阳。二楼的书桌挤进走廊。再往上，桌椅和试卷浮在白雾里。
 
-## 📖 项目简介
+**02　不存在的校园 · 考场**  
+天台门外又是一条走廊。闪电一亮，你还没伸手，课桌上的试卷先动了。
 
-《高校》以现实校园为叙事入口，逐步过渡到后室式异常空间与箱庭结构。玩家通过探索、环境叙事、有限战斗、理智值变化和执念体事件，逐渐理解主角的记忆与故事背后的运行机制。
+**03　理想的校园**  
+你终于走进了想去的大学。这里的每一天都好得让人起疑。
 
-核心原则：**玩法、叙事、美术和声音共同服务于沉浸感；已实现、待实现、待验证必须明确区分。**
+<details>
+<summary><b>第四章与二周目</b>（涉及结局）</summary>
 
-## 🎬 章节概览
+**04　管理员空间**  
+第二次回到校园，玩家开始旁观主角的经历。带着前三章的关键物品进入箱庭图书馆，才能见到管理员，弄清自己的介入改变了什么。
 
-1. **第一章：遗忘的教室** — 三层教学楼与九间教室，环境从开学初期的明亮逐渐走向压力积累和白雾崩坏。
-2. **第二章：不存在的校园 / 考场** — 无限延伸走廊、暴雨落地窗、异常房间、伪装敌人、执念体、枪械与理智值。
-3. **第三章：理想的校园** — 过度美好的校园环境引发怀疑，推动主角回忆与章节转折。
-4. **第四章：管理员空间** — 二周目真结局路线，揭示箱庭图书馆、玩家第三变量与管理员关系。
+[剧情索引](Docs/Story/) · [双周目与真结局总纲](https://github.com/yaya5202023-glitch/AI-/blob/main/01-Projects/高校/剧情总纲_双周目与真结局.md)
 
-详细剧情以 `Docs/Story/` 中的剧情总纲为准。
+</details>
 
-## 🗂️ 仓库结构
+## 第二章开发
+
+在这座箱庭里，弹药有限，交互和受伤都会消耗理智。你要面对伪装的敌人，也要帮困在这里的同学找回记忆。
+
+当前的美术重点是暴雨走廊。雷光掠过玻璃时，玩家应该能短暂看清地上的水痕、对面的门和远处的课桌。光退去之后，走廊仍要保留能辨认方向的细节。
+
+[美术验收](https://github.com/yaya5202023-glitch/AI-/blob/main/01-Projects/高校/第二章美术验收清单_归档版.md) · [系统规则](https://github.com/yaya5202023-glitch/AI-/blob/main/01-Projects/高校/第二章系统设计与状态规则.md) · [待测项目](Docs/Testing/)
+
+<details>
+<summary><b>展开美术、交互与声音的迭代清单</b></summary>
+
+- **场景**　教室、封闭门与落地窗左右错落分布。室内依靠局部照明，压暗环境并保留暗部材质。
+- **动作**　调整手部模型、握持与常规动作。平时枪口自然向下，瞄准时才端起。
+- **界面**　先打样银灰和雾米白母版。章节切换时团雾晕开，拾取物品时保持画面连续。去掉枪械辅助界面。
+- **人物**　用有颜色的雾表现执念体。解放后保留白色形态，剧情与特殊角色按约定分色。
+- **战斗**　增加敌人与伪装方式，补足枪声的低频和室内回响。
+- **声音**　区分水泥和木板上的脚步，钟声带有玻璃破裂的质感。
+- **试玩**　校准理智值变化、资源和敌人的出现频率，以及行走时的镜头震动。
+
+</details>
+
+## 仓库状态
+
+**项目仍在开发。** 本仓库目前收录文档和展示素材，Unity 原始工程尚未同步。封面和图卡是概念美术，功能进度以[项目状态](Docs/PROJECT_STATUS.md)和[测试记录](Docs/Testing/)为准。
+
+<details>
+<summary><b>目录规划与提交约定</b></summary>
 
 | 路径 | 用途 |
 |---|---|
@@ -50,36 +75,25 @@
 | `Docs/` | 剧情、系统、美术、架构、测试与版本记录 |
 | `Screenshots/` | 经筛选的工程截图与测试证据 |
 
-## 📐 开发原则
+![Status](https://img.shields.io/badge/status-Active-b39ddb?style=flat-square)
+![Engine](https://img.shields.io/badge/engine-Unity-9575cd?style=flat-square&logo=unity&logoColor=white)
+![Genre](https://img.shields.io/badge/genre-箱庭探索%20%2F%20心理悬疑-f48fb1?style=flat-square)
 
-- 不提交 Unity 自动生成目录：`Library/`、`Temp/`、`Obj/`、`Logs/`、构建输出等。
+### 开发原则
+
+- 跳过 Unity 自动生成的目录，包括 `Library/`、`Temp/`、`Obj/`、`Logs/`、构建输出等。
 - 保留 `Assets/`、`Packages/manifest.json`、`Packages/packages-lock.json` 与 `ProjectSettings/`。
 - 大型二进制资源先确认来源、许可证和必要性；适合版本管理的模型、音频、贴图可评估 Git LFS。
 - 场景、预制体和资源尽量使用稳定命名；避免多人或工具同时覆盖同一场景文件。
 - 每次工程修改记录涉及路径、修改目的、验证方式和回滚点。
 - 不提交密钥、访问令牌、账号凭据、个人隐私或本机绝对路径。
 
-## 🚧 当前已知开发重点
+</details>
 
-- 第二章走廊建筑：取消双侧对称教室，左右不规律分布教室、封闭门与落地窗；窗外暴雨与雷光。
-- 光照：压暗环境，使用局部灯光，避免全局补光；保持暗部材质可读性。
-- 人物：优化手部模型、常规动作与持枪姿态；非瞄准时枪口自然斜向下。
-- UI：银灰 / 雾米白、轻量纯净，先独立制作母版；团雾自然晕开作为转场。
-- NPC：执念体以模糊色雾呈现；解放后保留并转为白色 NPC；剧情与特殊 NPC 使用约定色彩。
-- 战斗：丰富敌人和伪装方式，去除枪械辅助 UI，枪声增强厚度与空间回响。
-- 音频：水泥地脚步、木板脚步、玻璃破碎感钟声分别处理。
-- 测试：理智值、资源刷新、敌人出现频率和行走震动需通过试玩校准。
+<p align="center">
+  <a href="https://github.com/yaya5202023-glitch/AI-" title="回到创作档案"><img src="Docs/Art/Images/flight.svg" alt="纸飞机从校园飞向神庭 · 回到创作档案" width="100%"></a>
+</p>
 
-## 📚 文档入口
-
-- [项目状态与工程结构](Docs/PROJECT_STATUS.md)
-- [架构说明](Docs/ARCHITECTURE.md)
-- [剧情总纲](Docs/Story/README.md)
-- [系统设计](Docs/Systems/README.md)
-- [美术规范](Docs/Art/README.md)
-- [测试记录](Docs/Testing/README.md)
-- [变更日志](CHANGELOG.md)
-
-## 🏷️ 当前仓库状态
-
-当前仓库先建立项目文档与 Unity 专用忽略规则。**Unity 原始工程文件尚未从开发电脑同步到本仓库**；不要将文档初始化误认为工程源码已经上传。
+<p align="center">
+  <a href="https://github.com/yaya5202023-glitch">Xing Luo</a>  ·  <a href="https://github.com/yaya5202023-glitch/AI-">创作档案 ↗</a>  ·  <a href="https://github.com/yaya5202023-glitch/AI-/tree/main/01-Projects/高校">项目设定 ↗</a>
+</p>

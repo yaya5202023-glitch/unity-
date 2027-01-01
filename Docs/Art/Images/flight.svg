@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="112" viewBox="0 0 1280 112" fill="none">
+  <title>从放学后的走廊，飞往云上的神庭</title>
+  <defs>
+    <linearGradient id="rail">
+      <stop stop-color="#8498ae" stop-opacity="0"/>
+      <stop offset=".13" stop-color="#7094b0"/>
+      <stop offset=".5" stop-color="#8b98c4"/>
+      <stop offset=".87" stop-color="#a494c8"/>
+      <stop offset="1" stop-color="#9280b7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".8" y2="1">
+      <stop stop-color="#f8fcff"/>
+      <stop offset=".55" stop-color="#c9dbf7"/>
+      <stop offset="1" stop-color="#b3a6e5"/>
+    </linearGradient>
+    <path id="star" d="M0 -10C1 -2 2 -1 9 0C2 1 1 2 0 10C-1 2 -2 1 -9 0C-2 -1 -1 -2 0 -10Z"/>
+    <g id="bay" stroke-width="2">
+      <path d="M0 0v13m6 -13v13m6 -13v13m6 -13v13"/>
+    </g>
+    <g id="tower" stroke-linejoin="round">
+      <path d="M-8 0v-21l-2 -3h3v-12l7 -23l7 23v12h3l-2 3v21M0 -70v47m-3 6v11m6 -11v11"/>
+    </g>
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        .flight {animation: drift 5.6s ease-in-out infinite;transform-origin:640px 53px}
+        .trail {animation: travel 4s linear infinite}
+        .spark {animation: twinkle 4s ease-in-out infinite alternate}
+        .late {animation-delay:-2.4s}
+      }
+      @keyframes drift {0%,100%{transform:translate(-3px,3px) rotate(1deg)}50%{transform:translate(4px,-4px) rotate(-3deg)}}
+      @keyframes twinkle {0%{opacity:.32}100%{opacity:1}}
+      @keyframes travel {to{stroke-dashoffset:-48}}
+    </style>
+  </defs>
+  <g stroke="url(#rail)" stroke-width="1.6" stroke-linecap="round">
+    <path d="M13 88h319Q383 88 418 76M866 75Q905 88 951 88h316"/>
+    <path d="M45 96h236M984 96h255" opacity=".48"/>
+  </g>
+  <g stroke="#7996b2" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M92 88V58h14V47h38V36h13l20 -13l20 13h13v11h39v11h14v30M105 59h39V47m65 0v12h39M157 88V37h40v51M162 40h30M169 88V70h16v18"/>
+    <circle cx="177" cy="55" r="9"/>
+    <path d="M177 49v6l5 2M115 46V34h17v12m-10 -13V22m-8 4h16"/>
+    <use xlink:href="#bay" x="108" y="67"/>
+    <use xlink:href="#bay" x="133" y="67"/>
+    <use xlink:href="#bay" x="204" y="67"/>
+    <use xlink:href="#bay" x="229" y="67"/>
+    <path d="M65 88V65h16v23m194 0V69h15v19" opacity=".6"/>
+  </g>
+  <g stroke="#9889be" stroke-width="1.7">
+    <use xlink:href="#tower" transform="translate(1087 88) scale(1.14)"/>
+    <use xlink:href="#tower" transform="translate(1058 88) scale(.69)"/>
+    <use xlink:href="#tower" transform="translate(1116 88) scale(.77)"/>
+    <use xlink:href="#tower" transform="translate(1147 88) scale(.5)"/>
+    <use xlink:href="#tower" transform="translate(1027 88) scale(.46)"/>
+    <path d="M1002 88q55 -11 82 -39q27 27 87 39M1041 88V63m90 25V61M1071 88V49m31 39V46"/>
+    <ellipse cx="1087" cy="54" rx="88" ry="10" transform="rotate(-13 1087 54)" opacity=".71"/>
+  </g>
+  <path class="trail" stroke="#819ac3" stroke-opacity=".84" stroke-width="1.8" stroke-dasharray="4 8" stroke-linecap="round" d="M285 57C360 4 509 109 503 56C499 23 423 62 481 83Q536 102 604 62"/>
+  <path stroke="#a29acb" stroke-width="1.6" opacity=".69" d="M707 54Q786 2 901 49T993 60"/>
+  <g fill="#84a0ca">
+    <use xlink:href="#star" x="64" y="38"/>
+    <use xlink:href="#star" class="spark" x="358" y="27"/>
+    <use xlink:href="#star" class="spark late" x="560" y="44"/>
+    <use xlink:href="#star" transform="translate(583 23)scale(.52)"/>
+    <circle cx="324" cy="72" r="3"/><circle cx="416" cy="39" r="2"/>
+  </g>
+  <g fill="#ae90c5">
+    <use xlink:href="#star" x="813" y="29"/>
+    <use xlink:href="#star" class="spark late" x="933" y="40"/>
+    <use xlink:href="#star" class="spark" x="1189" y="31"/>
+    <use xlink:href="#star" transform="translate(722 72)scale(.58)"/>
+    <circle cx="754" cy="57" r="2.6"/><circle cx="844" cy="63" r="2"/>
+  </g>
+  <g class="flight" stroke="#748dbc" stroke-width="1.8" stroke-linejoin="round">
+    <path fill="url(#paper)" d="M595 43L692 25L660 80L639 65L623 74L620 55Z"/>
+    <path fill="#8799c6" d="M620 55L692 25L631 60L623 74Z"/>
+    <path fill="#6574a3" d="M623 74L631 60L639 65Z"/>
+    <path fill="url(#paper)" d="M631 60L692 25L660 80Z"/>
+    <path d="M599 43L686 27M633 60L685 30" stroke="#fafcff" stroke-width="1.4"/>
+  </g>
+</svg>
