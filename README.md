@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="Docs/PROJECT_STATUS.md">进度</a>  ·  <a href="Docs/ARCHITECTURE.md">架构</a>  ·  <a href="#章节手记">章节手记</a>  ·  <a href="CHANGELOG.md">更新记录</a>
+  <a href="#雨夜的失物">实机</a>  ·  <a href="Tools/">还原工程</a>  ·  <a href="Docs/PROJECT_STATUS.md">进度</a>  ·  <a href="Docs/ARCHITECTURE.md">架构</a>  ·  <a href="#章节手记">章节手记</a>  ·  <a href="CHANGELOG.md">更新记录</a>
 </p>
 
 <p align="center">
@@ -18,6 +18,28 @@
 
 > 似乎忘了什么。
 
+## 雨夜的失物
+
+你把纸鹤还给她。走了很远，又绕回这间考场。她还在。纸鹤也还在。
+
+[![窗边低持 · 暴雨中的考场走廊](Screenshots/v0.9.0/rain.png)](Screenshots/v0.9.0/rain.png)
+
+<p align="center">
+  <a href="Screenshots/v0.9.0/inspect.png"><img src="Screenshots/v0.9.0/inspect.png" alt="检视枪身与纸鹤挂件" width="32%"></a>
+  <a href="Screenshots/v0.9.0/casebook.png"><img src="Screenshots/v0.9.0/casebook.png" alt="手记里的准考证和失物" width="32%"></a>
+  <a href="Screenshots/v0.9.0/return.png"><img src="Screenshots/v0.9.0/return.png" alt="归还后留在桌上的纸鹤" width="32%"></a>
+</p>
+
+<p align="center">
+  <sub>v0.9.0 实机　·　窗边低持与检视来自 Win64，随身失物与归还现场来自 Unity Play 模式</sub>
+</p>
+
+**v0.9.1 源码更新**　听她说起丢了什么，手记里就会多出一个门牌。走廊两侧的窗户换边时，雨声和枪身上的冷光也会跟着移过去。本版已完成云端检查，待 Unity 实机复测。
+
+标题画面按 `2` 直达考场，或从第一章天台带着物品进入。按住 `Tab` 翻看手记，`E` 交互，`V` 检视。设置中的「稳定灯光」可以关闭雷光和故障灯闪烁。
+
+[全部操作](Docs/Systems/) · [查看第二章源码](Assets/Chapter/Exam/) · [工程还原](Tools/) · [版本验证](Docs/Testing/)
+
 ## 章节手记
 
 **01　遗忘的教室**  
@@ -26,7 +48,7 @@
 **02　不存在的校园 · 考场**  
 天台门外又是一条走廊。闪电一亮，你还没伸手，课桌上的试卷先动了。
 
-**03　理想的校园**  
+**03　理想的校园**（当前仅开放开场）  
 你终于走进了想去的大学。这里的每一天都好得让人起疑。
 
 <details>
@@ -43,16 +65,16 @@
 
 在这座箱庭里，弹药有限，交互和受伤都会消耗理智。你要面对伪装的敌人，也要帮困在这里的同学找回记忆。
 
-当前的美术重点是暴雨走廊。雷光掠过玻璃时，玩家应该能短暂看清地上的水痕、对面的门和远处的课桌。光退去之后，走廊仍要保留能辨认方向的细节。
+雷光掠过落地窗时，地上的水痕和对面的门会亮起来。光退去，沿着黑板灯和门牌继续走。下一轮试玩会重点看暗处能否辨路、奔跑时的镜头晃动，以及长期探索时的补给节奏。
 
-[美术验收](https://github.com/yaya5202023-glitch/AI-/blob/main/01-Projects/高校/第二章美术验收清单_归档版.md) · [系统规则](https://github.com/yaya5202023-glitch/AI-/blob/main/01-Projects/高校/第二章系统设计与状态规则.md) · [待测项目](Docs/Testing/)
+[美术验收](https://github.com/yaya5202023-glitch/AI-/blob/main/01-Projects/高校/第二章美术验收清单_归档版.md) · [系统规则](https://github.com/yaya5202023-glitch/AI-/blob/main/01-Projects/高校/第二章系统设计与状态规则.md) · [测试与待测项目](Docs/Testing/)
 
 <details>
 <summary><b>展开美术、交互与声音的迭代清单</b></summary>
 
 - **场景**　教室、封闭门与落地窗左右错落分布。室内依靠局部照明，压暗环境并保留暗部材质。
 - **动作**　调整手部模型、握持与常规动作。平时枪口自然向下，瞄准时才端起。
-- **界面**　先打样银灰和雾米白母版。章节切换时团雾晕开，拾取物品时保持画面连续。去掉枪械辅助界面。
+- **界面**　以银灰和雾米白为基调。章节切换时团雾晕开，拾取物品时保持画面连续。弹药和模式记在手记里。
 - **人物**　用有颜色的雾表现执念体。解放后保留白色形态，剧情与特殊角色按约定分色。
 - **战斗**　增加敌人与伪装方式，补足枪声的低频和室内回响。
 - **声音**　区分水泥和木板上的脚步，钟声带有玻璃破裂的质感。
@@ -62,10 +84,12 @@
 
 ## 仓库状态
 
-**项目仍在开发。** 本仓库目前收录文档和展示素材，Unity 原始工程尚未同步。封面和图卡是概念美术，功能进度以[项目状态](Docs/PROJECT_STATUS.md)和[测试记录](Docs/Testing/)为准。
+**Unity 6000.7.1f1 · Windows x64**　已收录游戏源码、入口场景、项目设置和部分资源。**单独克隆缺少资源**，请用已有的 v0.8.0 或 v0.9.0 Unity 工程包按[还原说明](Tools/)生成 v0.9.1 工程。Win64 构建不随源码分发。
+
+封面和三张导航图卡是概念美术。实机画面和测试记录按版本保留，详见[项目状态](Docs/PROJECT_STATUS.md)、[素材来源](Docs/Art/SOURCES.md)和[测试记录](Docs/Testing/)。
 
 <details>
-<summary><b>目录规划与提交约定</b></summary>
+<summary><b>工程目录与提交约定</b></summary>
 
 | 路径 | 用途 |
 |---|---|
@@ -74,6 +98,7 @@
 | `ProjectSettings/` | Unity 项目设置 |
 | `Docs/` | 剧情、系统、美术、架构、测试与版本记录 |
 | `Screenshots/` | 经筛选的工程截图与测试证据 |
+| `Tools/` | 离线还原脚本、Git 文件清单与 SHA-256 校验表 |
 
 ![Status](https://img.shields.io/badge/status-Active-b39ddb?style=flat-square)
 ![Engine](https://img.shields.io/badge/engine-Unity-9575cd?style=flat-square&logo=unity&logoColor=white)

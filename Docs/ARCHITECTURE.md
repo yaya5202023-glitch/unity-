@@ -1,38 +1,39 @@
-# 工程架构说明
+# 工程入口与第二章结构
 
-> 当前为架构登记模板与已知系统索引。待 Unity 工程同步后，补充真实场景名、脚本路径、Prefab、组件依赖与入口函数。
+[首页](../README.md) · [还原工程](../Tools/) · [操作与玩法](Systems/) · [回归记录](Testing/)
 
-## 工程模块索引
+**Unity 6000.7.1f1，内置渲染管线。** [构建设置](../ProjectSettings/EditorBuildSettings.asset)只启用了 [Room307.unity](../Assets/Room307/Scenes/Room307.unity)。项目保留 URP 包和设置。第二章走廊在运行时生成。
 
-| 模块 | 职责 | 当前状态 |
+## 启动与切换
+
+1. [RoomMap.Awake](../Assets/Room307/Scripts/RoomMap.cs) 在启用章节时调用 [SchoolChapter.Launch](../Assets/Chapter/SchoolChapter.cs)。标题按 `2` 直达考场，独立版可用 `-exam`。
+2. 从天台进入时，[CrossToExam](../Assets/Chapter/Exam/ExamDoor.cs) 先记录第一章背包。`EnterExam` 根据物品与阅读记录计算继承，暂时停用第一章对象，创建 `ExamHall` 并调用 `Open`。
+3. [ExamHall](../Assets/Chapter/Exam/ExamHall.cs) 管理输入、移动、暂停、运行状态与保存。返回标题时恢复雾、环境光、天空盒和抗锯齿设置。
+4. [Remnants](../Assets/Chapter/Exam/Remnants.cs) 处理三份失物和异常者相遇。流程到第三章开场为止。
+
+## 改动入口
+
+第二章脚本以 [Exam 目录](../Assets/Chapter/Exam/) 为主。多个文件共同实现 `ExamHall` 和 `SchoolChapter` 两个分部类。
+
+| 需求 | 入口 | 关键约束 |
 |---|---|---|
-| 场景与章节管理 | 第一至第四章场景、转场与章节状态 | 待工程核对 |
-| 玩家控制 | 第一人称移动、视角、跳跃与交互 | 待工程核对 |
-| 武器与战斗 | 持枪、瞄准、射击、换弹、敌人受击 | 待工程核对 |
-| 理智值 | 数值变化、感知层级与场景反馈 | 设计已明确，代码待核 |
-| NPC 系统 | 普通、剧情、特殊 NPC 与执念体状态 | 设计已明确，代码待核 |
-| 敌人与伪装 | 刷新、伪装、揭发、战斗触发 | 设计已明确，代码待核 |
-| 背包与道具 | 普通消耗品、剧情道具自动收纳 | 设计已明确，代码待核 |
-| UI | HUD、菜单、背包、理智值显示与转场 | 设计迭代中 |
-| 音频 | 环境音、脚步、枪声、钟声与混响 | 迭代中 |
+| 走廊与教室 | [HallStream](../Assets/Chapter/Exam/HallStream.cs) · [DeskStories](../Assets/Chapter/Exam/DeskStories.cs) | 每段 12 米，13 个槽位循环复用。使用绝对房间编号关联状态。 |
+| 灯光 | [NightHall](../Assets/Chapter/Exam/NightHall.cs) · [ExamRules](../Assets/Chapter/Exam/ExamRules.cs) | 换房时重建电路参数并清空灯光缓存。当前房间投影，近邻启用黑板灯和窗光，日光灯照至相距两段的房间。 |
+| 暴雨与反射 | [StormHall](../Assets/Chapter/Exam/StormHall.cs) · [HallReflection](../Assets/Chapter/Exam/HallReflection.cs) | 看不到地面时跳过反射，画面重新出现、渲染目标丢失或切换稳定灯光时刷新。 |
+| 手、袖口与持枪 | [GripPose](../Assets/Chapter/Exam/GripPose.cs) · [GloveRig](../Assets/Chapter/Exam/GloveRig.cs) · [XingExam](../Assets/Chapter/Exam/XingExam.cs) | `Gloves.bytes` 包含五种手型。袖口沿用角色资源。 |
+| 射击与换弹 | [Firing](../Assets/Chapter/Exam/Firing.cs) · [RifleAsset](../Assets/Chapter/Exam/RifleAsset.cs) | [K28 网格和材质](../Assets/StreamingAssets/AfterClass071/) 依赖原目录名。 |
+| 伪装、对话、归还 | [Invigilation](../Assets/Chapter/Exam/Invigilation.cs) · [Voices](../Assets/Chapter/Exam/Voices.cs) · [Remnants](../Assets/Chapter/Exam/Remnants.cs) | 区分剧情同学、可选交互与伪装。 |
+| 手记与菜单 | [ExamCard](../Assets/Chapter/Exam/ExamCard.cs) · [ExamUI](../Assets/Chapter/Exam/ExamUI.cs) · [WaveUI](../Assets/Chapter/Exam/WaveUI.cs) | 交互、夹页重读和转场分别验证。 |
+| 声音 | [HallAudio](../Assets/Chapter/Exam/HallAudio.cs) · [音效](../Assets/Chapter/Resources/AfterClass/ExamFoley/) | 雨声方向与枪身冷光共用窗户方位，电流声沿用当前教室实际亮度。 |
+| 编辑器与测试 | [RoomTools](../Assets/Room307/Editor/RoomTools.cs) · [ExamChecks](../Assets/Chapter/Exam/ExamChecks.cs) | 从 `After Class` 菜单构建或检查。 |
 
-## 场景登记表
+## 存档与兼容性
 
-| 章节 | 场景文件 | 入口 | 退出条件 | 状态 |
-|---|---|---|---|---|
-| 第一章 | 待同步工程后填写 | 教室醒来 | 恢复身份认知后前往阳台 | 待核对 |
-| 第二章 | 待同步工程后填写 | 天台门后进入异常走廊 | 解放三个不同执念体并触发异常体事件 | 待核对 |
-| 第三章 | 待同步工程后填写 | 异常体事件后 | 剧情流程推进 | 待核对 |
-| 第四章 | 待同步工程后填写 | 二周目满足真结局条件 | 管理员空间剧情完成 | 规划中 |
+`PlayerPrefs` 中第一章使用 `Weijing.AfterClass.C1.v3`，第二章写入 `Weijing.AfterClass.ExamHall.073`。后缀表示沿用的存档格式。读档兼容更早的 `.072`、`.071` 和 `.07` 键。
 
-## 架构登记要求
+- `seed` 和绝对房间编号决定刷新。`keepsakes`、`clues`、`freed` 分别记录已持有、已读和已归还的物品。
+- v0.9.1 新增的 `metAt` 用三个位置记录上一次实际交谈的考场，值为房间索引加一。零表示没有记录。读档会核对种子和同学身份。重试保留位置，重新开考清空。
+- `returnedAt` 保存实际归还的房间，在手记中优先显示，回走时据此恢复白雾、物品和字迹。旧档若缺少房间编号，保留完成状态。
+- `pinkClue`、`secondVisit` 和 `seatTag` 对应可选线索、再次进入和座签。完整双周目故事仍在设计中。
 
-同步工程后，逐项记录：
-1. 场景文件路径、Build Settings 顺序与加载方式。
-2. 核心 MonoBehaviour / ScriptableObject 及其职责。
-3. Prefab 与资源引用关系。
-4. 输入系统、相机、动画控制器与武器状态机。
-5. 存档字段、章节状态、道具状态与二周目继承规则。
-6. 外部包、插件、Unity 版本和平台设置。
-
-不得仅凭设计文档推断代码已实现。
+[依赖清单](../Packages/manifest.json) · [版本锁定](../Packages/packages-lock.json) · [编辑器版本](../ProjectSettings/ProjectVersion.txt)。锁文件中的内嵌插件由原工程包补齐。

@@ -4,6 +4,18 @@
 
 <img src="Images/banner-anime.svg" alt="第一章氛围参考 · 夕阳、纸鹤与浮起的试卷" width="100%">
 
+## v0.9.0 实机对照
+
+上方是第一章氛围参考。下面四张图来自第二章运行画面，点击可查看原尺寸。
+
+| [窗边低持](../../Screenshots/v0.9.0/rain.png) | [持枪检视](../../Screenshots/v0.9.0/inspect.png) |
+|---|---|
+| ![雨窗与湿地](../../Screenshots/v0.9.0/rain.png) | ![手套与袖口](../../Screenshots/v0.9.0/inspect.png) |
+| [手记与失物](../../Screenshots/v0.9.0/casebook.png) | [归还现场](../../Screenshots/v0.9.0/return.png) |
+| ![随身手记](../../Screenshots/v0.9.0/casebook.png) | ![桌上的纸鹤](../../Screenshots/v0.9.0/return.png) |
+
+[素材来源与范围](SOURCES.md) · [测试记录](../Testing/) · [脚本与着色器](../ARCHITECTURE.md)
+
 ## 环境
 - 现实校园与后室异常空间结合。
 - 第二章走廊取消双侧对称教室；教室、封闭门和落地窗不规律分布。
