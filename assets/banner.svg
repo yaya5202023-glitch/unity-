@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2440"/><stop offset="1" stop-color="#7a4a6b"/></linearGradient></defs>
+<rect width="1200" height="300" fill="url(#g)"/>
+<circle cx="1050" cy="60" r="90" fill="#ffffff" opacity="0.12"/><circle cx="90" cy="260" r="70" fill="#ffffff" opacity="0.10"/>
+<g fill="#ffffff"><circle cx="180" cy="60" r="3" opacity=".8"/><circle cx="320" cy="40" r="2" opacity=".6"/><circle cx="880" cy="90" r="3" opacity=".7"/><circle cx="980" cy="200" r="2" opacity=".6"/><circle cx="760" cy="50" r="2" opacity=".8"/></g>
+<g opacity="0.95"><polygon points="920,190 1010,140 970,205" fill="#fff"/><polygon points="920,190 970,205 940,230" fill="#e8e2f5"/><polygon points="1010,140 1060,120 985,185" fill="#f6f1ff"/><polygon points="920,190 880,215 940,215" fill="#d9d0ee"/></g>
+<g opacity="0.55" transform="translate(-160,60) scale(0.55)"><polygon points="920,190 1010,140 970,205" fill="#fff"/><polygon points="920,190 970,205 940,230" fill="#e8e2f5"/><polygon points="1010,140 1060,120 985,185" fill="#f6f1ff"/></g>
+<text x="70" y="140" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="58" font-weight="700" fill="#ffffff">《高校》/《放学以后》</text>
+<text x="72" y="195" font-family="Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="26" fill="#f3efff" opacity="0.92">第一人称箱庭探索 · 心理悬疑 · 校园叙事</text>
+<rect x="72" y="220" width="120" height="5" rx="2.5" fill="#ffd9a0"/>
+</svg>
