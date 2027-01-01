@@ -26,15 +26,33 @@ namespace Weijing.AfterClass
             int draw=(int)(Draw(bay/4,seed,31)&7u);
             return ((draw&3)+(int)(bay%4)*(1+2*(draw>>2)))&3;
         }
+        // Mix neighbouring windows over the same distance in both directions.
+        // The camera's pan and the cold light on the weapon share this value.
+        internal static float WindowSide(int previous,int current,int next,float z,float span){
+            const float reach=2.4f;
+            bool entering=z<span*.5f;
+            int neighbour=entering?previous:next;
+            float distance=entering?z:span-z;
+            if(neighbour==current||distance>=reach)return current;
+            float u=.5f+.5f*Math.Max(0f,distance)/reach;
+            return neighbour+(current-neighbour)*(u*u*(3f-2f*u));
+        }
         internal static bool Fault(long bay,int seed)=>bay>0&&Draw(bay,seed,17)%100<26;
-        internal static float Lamp(long bay,int seed,float time,bool steady){
-            if(steady||!Fault(bay,seed))return 1;
-            double duration=8.2+(Draw(bay,seed,18)%580)*.01;
-            double at=(time+(Draw(bay,seed,19)%1731)*.01)%duration;
-            if(at>1.48)return 1;
-            // Two soft brownouts then recovery. No global strobing or black frames.
-            double a=(at-.30)/.183,b=(at-.99)/.24;
-            return (float)(1-.64*Math.Exp(-a*a)-.37*Math.Exp(-b*b));
+        // The seed, period and phase belong to a physical room, not a rendered frame.
+        internal readonly struct Circuit {
+            readonly double period,offset;
+            internal Circuit(long bay,int seed){
+                bool faulty=Fault(bay,seed);
+                period=faulty?8.2+(Draw(bay,seed,18)%580)*.01:0;
+                offset=faulty?(Draw(bay,seed,19)%1731)*.01:0;
+            }
+            internal float Level(float time,bool steady){
+                if(steady||period==0)return 1;
+                double at=(time+offset)%period;
+                if(at>1.48)return 1;
+                double a=(at-.30)/.183,b=(at-.99)/.24;
+                return (float)(1-.64*Math.Exp(-a*a)-.37*Math.Exp(-b*b));
+            }
         }
         internal static int Count(int mask)=>(mask&1)+((mask>>1)&1)+((mask>>2)&1);
         internal static bool Return(int index,int bag,ref int freed){

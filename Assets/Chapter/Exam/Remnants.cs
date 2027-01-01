@@ -18,6 +18,11 @@ namespace Weijing.AfterClass
             new[]{"姓名那一栏，笔尖在纸上停了很久。","","每次进考场，胸口就像被什么压住。","医生问我，从哪天开始的。","我记得每次考试的分数。","那一天，却怎么也记不起来。"},
             new[]{"拍毕业照的时候，我在你身后踮了脚。","摄影师喊到三，我就又站回去了。","","要是那天我问了，你会等我一起回家吗？","","信封上只写了一个班级。"}
         };
+        static readonly string[] Requests={
+            "「那只纸鹤，翅膀里面还有字。你翻过讲台边的旧卷吗？」",
+            "「蓝笔借你了。我得填张假条，能找回来吗？」",
+            "「那张合照……别裁掉最后一排，好吗？」"
+        };
         static readonly string[] Answers={
             "窗子开了。今天，让它自己选个方向吧。",
             "我替你交了假条。去睡一觉，笔我先收着。",
@@ -181,12 +186,17 @@ namespace Weijing.AfterClass
             int w=b.witness;
             if(w<0)return;
             if((data.freed&(1<<w))!=0){Say(Answers[w],3);return;}
+            // Record a meeting only on interaction. Streaming a room reveals nothing.
+            bool moved=data.metAt[w]!=b.id+1;
+            data.metAt[w]=b.id+1;
             if(w==2&&(data.clues&4)==0&&(data.keepsakes&4)!=0){
                 ReadSlip(2);return;
             }
             if(!ExamRules.Return(w,data.keepsakes,ref data.freed)){
-                if((data.asked&(1<<w))==0){data.asked|=1<<w;PayAttention(2);Save();}
-                Say("她在找"+Objects[w]+"。黑板边的旧卷里，也许还夹着一份。",3.7f);return;
+                bool first=(data.asked&(1<<w))==0;
+                if(first){data.asked|=1<<w;PayAttention(2);}
+                if(first||moved)Save();
+                Say(Requests[w],4.3f);return;
             }
             data.returnedAt.Add(b.id);lastReturned=data.lastReturned=w;if(w==2)data.reply=true;
             data.clues|=1<<w;

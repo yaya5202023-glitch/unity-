@@ -1,4 +1,4 @@
-"""Restore a checked v0.9.0 tree from the local Unity project archive. Offline only."""
+"""Restore a checked v0.9.1 tree from the local Unity project archive. Offline only."""
 import argparse
 from contextlib import ExitStack
 from hashlib import sha256
@@ -11,19 +11,30 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 
 
-def manifest():
+def checksums(filename):
     files = {}
-    for row in (HERE / "project-0.9.0.sha256").read_text(encoding="utf-8").splitlines():
+    for row in (HERE / filename).read_text(encoding="utf-8").splitlines():
         digest, name = row.split("  ", 1)
         path = PurePosixPath(name)
         if (not path.parts or path.parts[0] not in ("Assets", "Packages", "ProjectSettings")
                 or name != path.as_posix() or ".." in path.parts or "\\" in name
                 or ":" in name or name in files):
             raise ValueError("Invalid path in project manifest: " + name)
+        if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise ValueError("Invalid digest in " + filename)
         files[name] = digest
+    return files
+
+
+def manifest():
+    files = checksums("project-0.9.0.sha256")
+    patch = checksums("patch-0.9.1.sha256")
     tracked = set((HERE / "versioned-0.9.0.txt").read_text(encoding="utf-8").splitlines())
-    if len(files) != 1905 or not tracked or not tracked.issubset(files):
+    if len(files) != 1905 or len(tracked) != 289 or not tracked.issubset(files):
         raise ValueError("Incomplete v0.9.0 manifest")
+    if len(patch) != 12 or not patch.keys() <= tracked:
+        raise ValueError("Incomplete or untracked v0.9.1 patch")
+    files.update(patch)
     return files, tracked
 
 
@@ -48,7 +59,11 @@ def restore(source, output, files, tracked):
             read = archive.read
         stage = Path(stack.enter_context(TemporaryDirectory(dir=output.parent)))
         for name, digest in files.items():
-            data = (ROOT / name).read_bytes() if name in tracked else read(name)
+            try:
+                data = (ROOT / name).read_bytes() if name in tracked else read(name)
+            except (KeyError, FileNotFoundError) as missing:
+                where = "checkout" if name in tracked else "Unity source package"
+                raise ValueError(f"Missing from {where}: {name}") from missing
             checked(name, data, digest)
             target = stage / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -56,7 +71,7 @@ def restore(source, output, files, tracked):
         if output.exists() or output.is_symlink():
             raise ValueError("Destination already exists.")
         stage.rename(output)
-    print(f"Verified {len(files)} files ({len(tracked)} from Git). Restored to {output}")
+    print(f"Verified {len(files)} files ({len(tracked)} from Git). Restored v0.9.1 to {output}")
 
 
 def main():
@@ -71,7 +86,7 @@ def main():
             parser.error("--verify requires a single project directory")
         for name, digest in files.items():
             checked(name, (args.source / name).read_bytes(), digest)
-        print(f"Verified {len(files)} files against v0.9.0.")
+        print(f"Verified {len(files)} files against v0.9.1.")
     else:
         if args.output is None:
             parser.error("missing output directory")

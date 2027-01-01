@@ -28,6 +28,11 @@ namespace Weijing.AfterClass
         }
         void ReadyVisitors(){
             data.returnedAt ??= new List<long>();
+            if(data.metAt==null||data.metAt.Length!=3)data.metAt=new long[3];
+            for(int i=0;i<3;i++){
+                long mark=data.metAt[i];
+                if(mark<=0||mark>1000000000000L||ExamRules.Witness(mark-1,data.seed)!=i)data.metAt[i]=0;
+            }
             data.spoken ??= new List<long>();
             data.settled ??= new List<long>();
             data.unmasked ??= new List<long>();

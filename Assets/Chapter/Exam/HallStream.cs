@@ -15,7 +15,9 @@ namespace Weijing.AfterClass
             public GameObject[] shells;
             public MaterialPropertyBlock lightBlock;
             public MeshRenderer activeShell;
-            public float lastLevel;
+            public ExamRules.Circuit circuit;
+            public int lightBand;
+            public float lastLevel,lastStorm;
             public Light[] spots;
             public Light window,backup,boardLamp;
             public Transform spirit,slip;

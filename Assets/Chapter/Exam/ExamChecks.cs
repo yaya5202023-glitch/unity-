@@ -51,7 +51,7 @@ namespace Weijing.AfterClass
             var args=Environment.GetCommandLineArgs();
             int arg=Array.IndexOf(args,"-exam-qa-output");
             if(arg>=0&&arg+1<args.Length)folder=Path.GetFullPath(args[arg+1]);
-            else folder=Path.Combine(Application.persistentDataPath,"ExamChecks090");
+            else folder=Path.Combine(Application.persistentDataPath,"ExamChecks091");
             #endif
             Application.runInBackground=true;Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder,"result.txt"),"RUNNING");
@@ -106,6 +106,7 @@ namespace Weijing.AfterClass
                 Stand(6.23f*room.side,Span*id+2.60f,136*room.side,15);
                 AnimateMemories();UseRoom(true);return room;
             }
+            AssertQA(data.metAt[0]==0&&ObjectPlace(0)=="未找到","streamed rooms reveal no notebook locations");
             var peer=VisitSeat(0);
             AssertQA(peer.visitor==Peer&&conversation==peer&&health==96,"peer starts once");
             yield return TakeShot("peer");
@@ -116,13 +117,18 @@ namespace Weijing.AfterClass
             var waiting=VisitSeat(0,false);
             AssertQA(waiting.tint==0&&health==94,"blue witness still needs an object");
             UseRoom(true);AssertQA(health==94,"no repeat charge for a hint");
+            long spokenRoom=waiting.id;
+            string stamp="在 "+(2701+spokenRoom)+" 见过她";
+            AssertQA(ObjectPlace(0)==stamp&&data.metAt[0]==spokenRoom+1,"notebook records the actual room");
             yield return TakeShot("blue");
+            showID=true;bagPage=0;yield return TakeShot("met");showID=false;
             var fake=VisitSeat(1);
             AssertQA(fake.visitor==Forgery&&conversation==fake&&!testimony.Contains((2701+fake.id)+" 考场"),"false room number");
             yield return TakeShot("dispute");
             string before=JsonUtility.ToJson(data);
             AnswerVisitor(false);AssertQA(health==58&&data.unmasked.Count==0,"believing a forgery costs 32");
             data=JsonUtility.FromJson<Sheet>(before);Spawn(false);fake=VisitSeat(1);
+            AssertQA(ObjectPlace(0)==stamp,"meeting room survives a save round trip");
             AnswerVisitor(true);
             long roomId=fake.id;
             int slot=(int)(roomId%RadiusSlots);
@@ -132,6 +138,7 @@ namespace Weijing.AfterClass
             yield return TakeShot("reveal");
             Stand(0,Span*19+1,0,0);Stand(0,Span*roomId+1,0,0);
             AssertQA(extra.id==roomId&&!Find(roomId).spirit.gameObject.activeSelf,"revealed enemy persists across pool reuse");
+            AssertQA(ObjectPlace(0)==stamp,"recycled bays do not rewrite the notebook");
             Stand(6.23f*Find(roomId).side,Span*roomId+2.60f,136*fake.side,15);
             for(int i=0;i<32;i++)UpdateEcho(extra);
             var originPoint=cam.transform.position;
@@ -145,6 +152,7 @@ namespace Weijing.AfterClass
             var saved=JsonUtility.FromJson<Sheet>(JsonUtility.ToJson(data));
             AssertQA(saved.pinkClue&&saved.defeated.Contains(roomId)&&saved.settled.Count==3,"visitor save round trip");
             data.finished=true;data=RestartSheet();data.seed=9173;data.armed=true;Spawn(false);
+            AssertQA(data.metAt[0]==0&&data.asked==0,"new run starts with an unmarked notebook");
             pink=VisitSeat(2);AnswerVisitor(false);
             AssertQA(data.seatTag&&data.secondVisit&&data.freed==0&&!Finishable,"repeat visit optional blank seat tag");
             ShowPass();showID=true;yield return TakeShot("tag");showID=false;
@@ -153,6 +161,35 @@ namespace Weijing.AfterClass
             AssertQA(nextPink<12&&!Find(nextPink).spirit.gameObject.activeSelf,"no duplicate pink item after collection");
             data=JsonUtility.FromJson<Sheet>(JsonUtility.ToJson(data));Spawn(false);
             AssertQA(data.seatTag&&data.secondVisit&&!Find(nextPink).spirit.gameObject.activeSelf,"seat tag stays collected on reload");
+        }
+        void CheckRoomUpdates(){
+            var room=Find(0);
+            var rotation=cam.transform.rotation;
+            try{
+                cam.transform.rotation=Quaternion.Euler(-82,0,0);
+                AssertQA(!HallReflection.CanSeeFloor(cam),"ceiling view can skip the mirror");
+                cam.transform.rotation=Quaternion.Euler(-6,42,16);
+                AssertQA(HallReflection.CanSeeFloor(cam),"rolled view keeps visible floor reflections");
+            }finally{cam.transform.rotation=rotation;}
+            float left=ExamRules.WindowSide(1,1,-1,Span-.001f,Span);
+            float right=ExamRules.WindowSide(1,-1,-1,.001f,Span);
+            AssertQA(Mathf.Abs(left-right)<.002f&&ExamRules.WindowSide(1,-1,1,6,Span)==-1,
+                "rain changes sides continuously across a doorway");
+            UpdateRoomLights(room,3,1,0);
+            AssertQA(!room.window.enabled&&!room.boardLamp.enabled&&!room.spots[0].enabled,
+                "far light band disables room sources");
+            UpdateRoomLights(room,2,1,0);
+            AssertQA(!room.boardLamp.enabled&&room.spots[0].enabled&&room.spots[0].shadows==LightShadows.None,
+                "approach restores tubes without shadows");
+            UpdateRoomLights(room,1,.5f,.8f);
+            AssertQA(room.window.enabled&&Mathf.Abs(room.window.intensity-4.2f)<.001f&&
+                Mathf.Abs(room.boardLamp.intensity-.82f)<.001f,"storm and circuit have separate intensities");
+            UpdateRoomLights(room,1,.5f,0);
+            AssertQA(Mathf.Abs(room.window.intensity-1.24f)<.001f&&Mathf.Abs(room.boardLamp.intensity-.82f)<.001f,
+                "lightning can subside during a brownout");
+            LightField();
+            AssertQA(room.spots[0].shadows==LightShadows.Soft&&room.spots[1].shadows==LightShadows.None&&
+                Mathf.Abs(room.boardLamp.intensity-1.64f)<.001f,"return restores near shadows and luminance");
         }
         IEnumerator ProbeHall(){
             string prior=PlayerPrefs.GetString(PreviousKey,"");string combatBookmark=PlayerPrefs.GetString(CombatKey,"");
@@ -173,6 +210,7 @@ namespace Weijing.AfterClass
                 var bounds=layout.bounds;
                 AssertQA(bounds.min.z>-.11f&&bounds.max.z<12.11f&&bounds.size.x<13.41f,"all fittings in own bay "+layout.name);
             }
+            CheckRoomUpdates();
             AssertQA(Find(0).boardLamp.enabled&&!Find(4).boardLamp.enabled,"only nearby chalkboards cast light");
             AssertQA(RenderSettings.ambientLight.maxColorComponent==0&&RenderSettings.reflectionIntensity==0,"no global ambient or reflection probe light");
             AssertQA(interior.shader.isSupported&&Find(0).activeShell!=null&&Find(0).lastLevel>0,"night paint and bay circuit");
@@ -342,6 +380,14 @@ namespace Weijing.AfterClass
             AssertQA(noteIndex==2&&bagPage==1&&seen==data.clues&&beforeReading==health,"review wraps, costs nothing, and preserves clues");
             bagPage=0;
             AssertQA(restored.returnedAt.Count==3,"rescued NPC room keys in temporary save");
+            var marked=data;
+            data=restored;data.metAt=null;ReadyVisitors();
+            AssertQA(data.metAt.Length==3&&ObjectPlace(0)=="留在 "+(2701+data.returnedAt[0])+" 考场",
+                "legacy bookmark preserves the real return location");
+            data=new Sheet{seed=9173,asked=1,metAt=new long[]{-1,0,0}};
+            ReadyVisitors();
+            AssertQA(data.metAt[0]==0&&ObjectPlace(0)=="未找到","invalid meeting marks never invent a room");
+            data=marked;
             AssertQA(restored.finished&&restored.taken.Contains(ammo)&&restored.reply&&restored.freed==7&&restored.stamps==3&&restored.absent.Contains(0)&&restored.roused.Contains(1)&&restored.roused.Contains(3)&&restored.motion==2,"save round trip");
             grace=0;Damage(V(0,0,12));AssertQA(health==77,"stability");
             for(int j=0;j<4;j++){grace=0;Damage(V(0,0,12));}

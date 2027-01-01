@@ -10,10 +10,23 @@ namespace Weijing.AfterClass
         Camera source,mirror;
         RenderTexture map;
         int previousFrame=-1;
+        internal void Invalidate(){hasFrame=false;}
+        // Wet stone is at y=0. A level or downward ray can still see it; reject
+        // only when all corners point above the horizon, including camera roll.
+        internal static bool CanSeeFloor(Camera camera){
+            if(camera.transform.position.y<=.01f||camera.transform.forward.y<=0)return true;
+            return camera.ViewportPointToRay(Vector3.zero).direction.y<=0||
+                   camera.ViewportPointToRay(Vector3.right).direction.y<=0||
+                   camera.ViewportPointToRay(Vector3.up).direction.y<=0||
+                   camera.ViewportPointToRay(new Vector3(1,1,0)).direction.y<=0;
+        }
         void OnPreCull(){
             if(!stone||Time.frameCount==previousFrame)return;
-            previousFrame=Time.frameCount;
             if(!source)source=GetComponent<Camera>();
+            if(source.pixelWidth==0||source.pixelHeight==0||!CanSeeFloor(source)){
+                Invalidate();return;
+            }
+            previousFrame=Time.frameCount;
             if(!mirror){
                 var g=new GameObject("水面 / 半分辨率反射");
                 g.transform.SetParent(transform.parent,false);
@@ -25,10 +38,13 @@ namespace Weijing.AfterClass
                 Release();
                 map=new RenderTexture(w,h,24,RenderTextureFormat.ARGB32){
                     name="雨后 / 反射",filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
-                map.Create();
             }
-            // The world clock stops in menus and while reading a note.
-            if(hold&&hasFrame&&map.IsCreated())return;
+            // A graphics device reset can release the backing store without changing dimensions.
+            if(!map.IsCreated()){
+                Invalidate();
+                if(!map.Create()){stone.SetTexture("_Mirror",Texture2D.blackTexture);return;}
+            }
+            if(hold&&hasFrame)return;
             mirror.CopyFrom(source);mirror.enabled=false;
             mirror.allowMSAA=false;mirror.allowHDR=false;
             mirror.cullingMask=1;
@@ -56,10 +72,11 @@ namespace Weijing.AfterClass
         }
         void Release(){
             hasFrame=false;
+            if(stone)stone.SetTexture("_Mirror",Texture2D.blackTexture);
             if(mirror)mirror.targetTexture=null;
             if(map){map.Release();Destroy(map);map=null;}
         }
-        void OnDisable(){Release();}
+        void OnDisable(){previousFrame=-1;Release();}
         void OnDestroy(){if(mirror)Destroy(mirror.gameObject);}
     }
 }

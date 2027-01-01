@@ -125,11 +125,11 @@ namespace Weijing.AfterClass
         }
         void Listen(){
             if(rain){
-                float near=Ease((3.05f-Position.x*Find(here).side)/5.57f);
+                float near=Ease((3.05f-Position.x*windowSide)/5.57f);
                 rain.volume=(test||paused)?0:vol*(.11f+.20f*near);
-                rain.panStereo=-.34f*Find(here).side*cam.transform.right.x;
+                rain.panStereo=-.34f*windowSide*cam.transform.right.x;
             }
-            hum.volume=(test||paused)?0:vol*(.016f+.056f*Ease((Mathf.Abs(Position.x)-1.7f)/3))*ExamRules.Lamp(here,data.seed,t,data.steady);
+            hum.volume=(test||paused)?0:vol*(.016f+.056f*Ease((Mathf.Abs(Position.x)-1.7f)/3))*Find(here).lastLevel;
             wind.volume=(test||paused)?0:vol*(.07f+.13f*Ease((Mathf.Abs(Position.x)-2)/4));
         }
     }

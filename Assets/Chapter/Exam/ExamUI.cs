@@ -123,7 +123,7 @@ namespace Weijing.AfterClass
                 }else{
                     Slider("音量",m,n+128,510,ref vol,0,1);
                     Slider("鼠标灵敏度",m,n+181,510,ref sensitivity,.3f,2f);
-                    if(Button(data.steady?"稳定灯光    开":"稳定灯光    关",m,n+226,234,56)){data.steady=!data.steady;UpdateNight();Save();}
+                    if(Button(data.steady?"稳定灯光    开":"稳定灯光    关",m,n+226,234,56)){data.steady=!data.steady;LightField();reflection.Invalidate();Save();}
                     else if(Button("步行晃动    "+(data.motion==2?"标准":data.motion==1?"轻微":"关"),m+278,n+226,234,56)){data.motion=(data.motion+2)%3;Save();}
                     else if(Button("返 回",m+133,n+328,246,56)){settings=false;Save();}
                 }
@@ -142,15 +142,15 @@ namespace Weijing.AfterClass
             else if(Button("保存并返回",left,top+305,262,56))Exit();
         }
         bool controls;
+        static readonly string[] ControlKeys={"W A S D","Shift / Ctrl / 空格","E / F","鼠标左键 / 右键","R / B / V","1 / 2 / 滚轮","T / H","按住 Tab"};
+        static readonly string[] ControlLabels={"移动","跑步、蹲下、跳跃","拾取或回应、指出门牌有误","开火、瞄准","装填、切换射击模式、检视","切换武器","手电、隐藏界面","A / D 翻页，W / S 重读夹页"};
         void ControlPage(float w,float h){
             float x=w*.5f-336,y=h*.5f-224;
             Word("操作说明",x,y,480,53,30,ivory,TextAnchor.MiddleLeft,true,serif);
             RectInk(x,y+71,672,1,Alpha(ivory,.45f));
-            string[] keys={"W A S D","Shift / Ctrl / 空格","E / F","鼠标左键 / 右键","R / B / V","1 / 2 / 滚轮","T / H","按住 Tab"};
-            string[] desc={"移动","跑步、蹲下、跳跃","拾取、阅读、回应同学","开火、瞄准","装填、切换射击模式、检视","切换武器","手电、隐藏界面","A / D 翻页，W / S 重读夹页"};
-            for(int i=0;i<keys.Length;i++){
-                Word(keys[i],x,y+91+39*i,230,34,18,ice);
-                Word(desc[i],x+242,y+91+39*i,455,34,19,ivory);
+            for(int i=0;i<ControlKeys.Length;i++){
+                Word(ControlKeys[i],x,y+91+39*i,230,34,18,ice);
+                Word(ControlLabels[i],x+242,y+91+39*i,455,34,19,ivory);
             }
             if(Button("返 回",w*.5f-100,y+412,200,52))controls=false;
         }

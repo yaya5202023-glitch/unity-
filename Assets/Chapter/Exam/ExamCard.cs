@@ -80,6 +80,14 @@ namespace Weijing.AfterClass
                 if(ExamRules.Witness(id,data.seed)==index)return "留在 "+(2701+id)+" 考场";
             return "已归还";
         }
+        string ObjectPlace(int index){
+            int bit=1<<index;
+            if((data.freed&bit)!=0)return ReturnedWhere(index);
+            bool carried=(data.keepsakes&bit)!=0;
+            long mark=data.metAt[index];
+            if(mark==0)return carried?"随身":"未找到";
+            return (carried?"随身　·　":"")+"在 "+(2700+mark)+" 见过她";
+        }
         void LostAndFound(float x,float y){
             for(int j=0;j<3;j++){
                 float v=y+90+j*93;
@@ -87,9 +95,10 @@ namespace Weijing.AfterClass
                 var ink=done?ice:ivory;
                 if(found)Belonging(x+55,v+43,j,Alpha(ink,done?.6f:.94f));
                 else Word("0"+(j+1),x+32,v+9,70,55,28,Alpha(muted,.65f),TextAnchor.MiddleLeft,true,serif);
-                Word(found?Objects[j]:"……",x+127,v+1,224,41,23,ink,TextAnchor.MiddleLeft,true,serif);
-                Word(done?ReturnedWhere(j):found?"随身":"未找到",x+324,v+6,276,30,16,done?ice:muted,TextAnchor.MiddleRight);
-                string line=done?Answers[j]:found?EchoText[j]:(data.asked&(1<<j))!=0?"她在找"+Objects[j]+"。":" ";
+                bool asked=(data.asked&(1<<j))!=0;
+                Word(found||asked||done?Objects[j]:"……",x+127,v+1,190,41,23,ink,TextAnchor.MiddleLeft,true,serif);
+                Word(ObjectPlace(j),x+307,v+6,293,30,16,done?ice:muted,TextAnchor.MiddleRight);
+                string line=done?Answers[j]:found?EchoText[j]:asked?Requests[j]:" ";
                 Word(line,x+129,v+39,484,38,17,Alpha(ice,.93f),TextAnchor.MiddleLeft,true,serif);
                 if(j<2)RectInk(x+126,v+84,475,1,Alpha(ivory,.14f));
             }
@@ -102,7 +111,8 @@ namespace Weijing.AfterClass
             }
             int page=noteIndex;
             Word(Letters[page],x+14,y+83,450,51,25,ivory,TextAnchor.MiddleLeft,true,serif);
-            Word("W / S    换页",x+415,y+91,181,36,15,ice,TextAnchor.MiddleRight);
+            if(ExamRules.Count(data.clues)>1)
+                Word("W / S    换页",x+415,y+91,181,36,15,ice,TextAnchor.MiddleRight);
             for(int j=0;j<6;j++)
                 Word(Notes[page][j],x+16,y+141+35*j,576,35,19,ivory,TextAnchor.MiddleLeft,true,serif);
         }
@@ -110,8 +120,9 @@ namespace Weijing.AfterClass
             Word("第 "+(2701+here)+" 考场",x+13,y+94,345,43,26,ivory,TextAnchor.MiddleLeft,true,serif);
             Word("理智    "+Mathf.CeilToInt(health)+" %",x+348,y+98,247,39,19,health>33?ice:amber,TextAnchor.MiddleRight);
             Word(Goal+"　　停摆的钟    "+data.stamps,x+15,y+151,574,36,18,ice);
-            Word(data.seatTag?"座签背面，是我的笔迹。":data.pinkClue?"下次见面，记得翻一翻座签。":
-                waitingInHall?"走廊里，好像有人在等我。":"蓝雾在等失物。变成金色时，就能把东西还给她了。",
+            Word(waitingInHall?"走廊里，好像有人在等我。":
+                data.finished?"那三样东西，都留在她们的课桌上了。":
+                data.asked!=0?"见过她们的地方，我记在失物旁边了。":"蓝雾在等失物。变成金色时，就能把东西还给她了。",
                 x+16,y+193,590,34,17,ivory,TextAnchor.MiddleLeft,true,serif);
             RectInk(x+15,y+251,584,1,Alpha(ivory,.17f));
             if(data.armed){
@@ -120,7 +131,8 @@ namespace Weijing.AfterClass
                 Word("退潮    泵动",x+330,y+275,208,38,18,ivory);
                 Word(data.shells+" / "+data.box,x+477,y+275,113,38,19,ice,TextAnchor.MiddleRight);
             }
-            Word("有的人，会把考场的门牌念错。",x+14,y+318,575,33,17,muted,TextAnchor.MiddleLeft,true,serif);
+            Word(data.seatTag?"座签背面，是我的笔迹。":data.pinkClue?"下次见面，记得翻一翻座签。":
+                "有的人，会把考场的门牌念错。",x+14,y+318,575,33,17,muted,TextAnchor.MiddleLeft,true,serif);
         }
         void Guide(float w,float h){
             float x=.5f*w-152,y=.5f*h-218;

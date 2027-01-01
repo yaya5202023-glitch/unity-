@@ -9,7 +9,7 @@ namespace Weijing.AfterClass
         Material floorFinish,wallFinish,woodFinish,fixtures,interior,pageInk;
         Light lampBeam,muzzleGlow,gunKey,gunEdge;
         static readonly Color TubeColor=new Color(.794f,.895f,1f);
-        float localLight;
+        float localLight,windowSide;
 
         Material Ink(string name,float gloss,float emissive=0){
             var m=Keep(new Material(paintShader){name=name});
@@ -116,12 +116,49 @@ namespace Weijing.AfterClass
         void BindShell(Bay b){
             b.activeShell=b.shells[b.kind].GetComponent<MeshRenderer>();
             b.lightBlock.SetVector("_Pane",Pane(b.side,b.kind/2));
-            b.lastLevel=-1;
+            // Recycled shells may have the same layout but a different room number.
+            b.circuit=new ExamRules.Circuit(b.id,data.seed);
+            b.lightBand=-1;b.lastLevel=-1;b.lastStorm=-1;
+        }
+        // Every shell still receives its emissive material level. Native Light properties
+        // only need writes on a band transition, a brownout or a lightning pulse.
+        static void UpdateRoomLights(Bay b,long distance,float level,float storm){
+            int band=distance>2?3:(int)distance;
+            bool moved=b.lightBand!=band;
+            bool changed=!Mathf.Approximately(b.lastLevel,level);
+            bool stormChanged=band<=1&&!Mathf.Approximately(b.lastStorm,storm);
+            if(!moved&&!changed&&!stormChanged)return;
+            bool near=band<=1,backup=near&&(b.kind/2)%2==0;
+            if(moved){
+                b.lightBand=band;
+                b.boardLamp.enabled=near;
+                b.backup.enabled=backup;
+                b.window.enabled=near;
+                for(int i=0;i<3;i++){
+                    var tube=b.spots[i];
+                    tube.enabled=band<=2;
+                    tube.shadows=band==0&&i!=1?LightShadows.Soft:LightShadows.None;
+                }
+            }
+            if(near&&(moved||stormChanged)){
+                b.lastStorm=storm;
+                b.window.intensity=1.24f+storm*3.7f;
+            }
+            if(changed){
+                b.lastLevel=level;
+                b.lightBlock.SetFloat("_Circuit",level);
+                b.lightBlock.SetFloat("_Light",-.052f+level*1.78f);
+                b.activeShell.SetPropertyBlock(b.lightBlock);
+            }
+            if(band>2||(!moved&&!changed))return;
+            if(near)b.boardLamp.intensity=1.64f*level;
+            if(backup)b.backup.intensity=1.64f*level;
+            for(int i=0;i<3;i++)b.spots[i].intensity=(i==1?3.82f:i==0?4.12f:3.22f)*level;
         }
         void UpdateNight(){
             float storm=Weather();
-            float k=ExamRules.Lamp(here,data.seed,t,data.steady);
             var room=Find(here);
+            float k=room.circuit.Level(t,data.steady);
             float side=Position.x*room.side;
             float byDoor=Ease((side-1.74f)/2.32f)*k;
             float along=1-Ease((Mathf.Abs(localZ-6.6f)-2.9f)/2.44f);
@@ -134,35 +171,17 @@ namespace Weijing.AfterClass
             muzzleGlow.intensity=2.52f*flash;
             gunKey.intensity=.92f+localLight*1.86f+storm*1.12f+(torch?.35f:0);
             gunEdge.intensity=.93f+localLight*1.53f+storm*1.64f;
-            float paneSide=-room.side*cam.transform.right.x;
+            int previousSide=here==0?room.side:Find(here-1).side;
+            float across=ExamRules.WindowSide(previousSide,room.side,Find(here+1).side,localZ,Span);
+            windowSide=Mathf.Lerp(across,room.side,Ease((Mathf.Abs(Position.x)-2.74f)/1.2f));
+            float paneSide=-windowSide*cam.transform.right.x;
             gunKey.transform.localPosition=V(.33f*paneSide,.27f,.27f);
             gunEdge.transform.localPosition=V(-.38f*paneSide,.13f,.66f);
             Shader.SetGlobalFloat("_ExamStorm",storm);
             foreach(var b in bays){
                 if(b.id<0)continue;
-                long dist=System.Math.Abs(here-b.id);
-                float level=ExamRules.Lamp(b.id,data.seed,t,data.steady);
-                b.boardLamp.enabled=dist<=1;
-                if(b.boardLamp.enabled)b.boardLamp.intensity=1.64f*level;
-                b.backup.enabled=dist<=1&&(b.kind/2)%2==0;
-                if(b.backup.enabled)b.backup.intensity=1.64f*level;
-                b.window.enabled=dist<=1;
-                if(b.window.enabled)b.window.intensity=1.24f+storm*3.7f;
-                if(!Mathf.Approximately(b.lastLevel,level)){
-                    b.lastLevel=level;
-                    b.lightBlock.SetFloat("_Circuit",level);
-                    b.lightBlock.SetFloat("_Light",-.052f+level*1.78f);
-                    b.activeShell.SetPropertyBlock(b.lightBlock);
-                }
-                for(int i=0;i<3;i++){
-                    var l=b.spots[i];
-                    bool close=dist<=2;
-                    if(l.enabled!=close)l.enabled=close;
-                    if(!close)continue;
-                    var shadows=dist==0&&i!=1?LightShadows.Soft:LightShadows.None;
-                    if(l.shadows!=shadows)l.shadows=shadows;
-                    l.intensity=(i==1?3.82f:i==0?4.12f:3.22f)*level;
-                }
+                float level=b==room?k:b.circuit.Level(t,data.steady);
+                UpdateRoomLights(b,System.Math.Abs(here-b.id),level,storm);
             }
         }
     }

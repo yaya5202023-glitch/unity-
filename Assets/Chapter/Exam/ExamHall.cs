@@ -24,6 +24,8 @@ namespace Weijing.AfterClass
             public int motion=2,asked;
             public bool pinkClue,secondVisit,seatTag;
             public List<long> returnedAt=new List<long>();
+            // Store absolute bay + 1. Zero also works for saves predating the notebook.
+            public long[] metAt=new long[3];
             public List<long> spoken=new List<long>(),settled=new List<long>();
             public List<long> unmasked=new List<long>(),defeated=new List<long>();
             public int rounds=28,reserve=42,shells=6,box=6,slot;
@@ -114,7 +116,7 @@ namespace Weijing.AfterClass
             view=Child("握持",sight.transform);
             SetupNight();LoadWave(filter);Dress();MakeSounds();MakeArmory();MakeRooms();MakeMemories();MakeThreats();MakeFX();
             starting=true;Spawn(false);ready=true;
-            Debug.Log("EXAM / entered room "+(2701+here)+" / slots "+bays.Length+" / 0.9.0 / FBX="+detailedRifle);
+            Debug.Log("EXAM / entered room "+(2701+here)+" / slots "+bays.Length+" / 0.9.1 / FBX="+detailedRifle);
         }
         void Rebuilt(Font f){if(f==font&&letters)letters.mainTexture=font.material.mainTexture;}
         void Save(){
@@ -123,8 +125,8 @@ namespace Weijing.AfterClass
             PlayerPrefs.SetString(SaveKey,JsonUtility.ToJson(data));PlayerPrefs.Save();saveTick=0;
         }
         void Spawn(bool retry){
-            ReadyVisitors();
             if(data.seed==0)data.seed=test?9173:Random.Range(1,int.MaxValue);
+            ReadyVisitors();
             if(data.drinks==null)data.drinks=new List<long>();
             if(data.roused==null)data.roused=new List<long>();
             data.motion=Mathf.Clamp(data.motion,0,2);
